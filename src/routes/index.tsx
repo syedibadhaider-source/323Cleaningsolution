@@ -16,26 +16,29 @@ import {
   Mail,
   MapPin,
   Truck,
+  Droplets,
+  Shovel,
 } from "lucide-react";
-import { useState, type ComponentType } from "react";
+import { useState, useEffect, useCallback, type ComponentType } from "react";
 
-import heroImg from "@/assets/clany-hero.jpg";
+import heroImg from "@/assets/323/hero-slide-home.png";
+import heroImg2 from "@/assets/323/hero-slide-wash.png";
+import heroImg3 from "@/assets/323/hero-slide-team.png";
 import logo323 from "@/assets/logo-323.png";
-import transformImg from "@/assets/clany-transform.jpg";
+import transformImg from "@/assets/323/svc-house.jpg";
 import teamImg from "@/assets/clany-team-323.jpg";
-import estimateImg from "@/assets/clany-estimate.jpg";
+import estimateImg from "@/assets/323/svc-concrete.jpg";
 import beforeImg from "@/assets/clany-before.jpg";
 import afterImg from "@/assets/clany-after.jpg";
-import blog1 from "@/assets/clany-blog-1.jpg";
-import blog2 from "@/assets/clany-blog-2.jpg";
-import svcHouse from "@/assets/svc-house.jpg";
-import svcOffice from "@/assets/svc-office.jpg";
-import svcDeep from "@/assets/svc-deep.jpg";
-import svcMove from "@/assets/svc-move.jpg";
+import blog1 from "@/assets/323/gallery-4.jpg";
+import blog2 from "@/assets/323/gallery-5.jpg";
+import svcWindow from "@/assets/323/svc-window.jpg";
+import svcHouseWash from "@/assets/323/svc-house.jpg";
+import svcPressure from "@/assets/323/svc-pressure.jpg";
+import svcGutter from "@/assets/323/svc-gutter.jpg";
 
 import { MotionFadeIn } from "@/components/site/MotionFadeIn";
 import { BeforeAfterSlider } from "@/components/site/BeforeAfterSlider";
-import { CleaningAssistant } from "@/components/site/CleaningAssistant";
 import { CountUp } from "@/components/site/CountUp";
 import { GoogleReviewsCarousel } from "@/components/site/GoogleReviewsCarousel";
 import {
@@ -77,574 +80,645 @@ function HomePage() {
   return (
     <>
       <Hero />
-      <CleaningAssistant />
-      <Transform />
+      <TrustStrip />
       <Services />
-      <Expect />
-      <HowItWorks />
-      <Difference />
+      <div className="hidden md:block">
+        <Transform />
+        <HowItWorks />
+      </div>
       <TransformationsTeaser />
-      {/* Testimonials section removed */}
+      <div className="hidden lg:block">
+        <Difference />
+        <GreenBand />
+      </div>
       <Estimate />
       <FAQ />
-      <BlogTeaser />
-      <ContactPanel />
+      <div className="hidden lg:block">
+        <ServiceAreas />
+        <BlogTeaser />
+        <ContactPanel />
+      </div>
     </>
   );
 }
 
-/* ============== 1. HERO ============== */
-function Hero() {
-  return (
-    <section className="relative pb-28 md:pb-36">
-      {/* Full-bleed hero photo, sits behind fixed header */}
-      <div className="relative min-h-[720px] md:min-h-[800px] overflow-visible">
-        <div className="absolute inset-0 overflow-hidden rounded-b-[2rem]">
-          <img
-            src={heroImg}
-            alt="323 Cleaning Solutions team in a bright kitchen"
-            className="absolute inset-0 w-full h-full object-cover"
-            style={{ objectPosition: "center 36%" }}
-            width={1920}
-            height={1080}
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.06),rgba(255,255,255,0.02))]" />
-        </div>
-
-        {/* Quote card overlaps the photo and the next section, like the reference layout */}
-        <div className="absolute left-0 right-0 bottom-[-8.5rem] z-10 flex justify-center px-5">
-          <MotionFadeIn>
-            <div
-              className="relative w-full max-w-[820px] rounded-[30px] border border-white/80 px-5 sm:px-12 pt-12 pb-9 text-center backdrop-blur-[18px]"
-              style={{
-                background:
-                  "linear-gradient(120deg, rgba(255,255,255,0.96) 0%, rgba(247,250,255,0.94) 48%, rgba(226,237,255,0.93) 100%)",
-                boxShadow:
-                  "0 18px 48px rgba(0,0,0,0.10), inset 0 1px 0 rgba(255,255,255,0.88)",
-              }}
-            >
-              {/* Brand badge — circular with our logo */}
-              <div className="absolute left-1/2 -translate-x-1/2 top-[-32px]">
-                <div className="w-[82px] h-[82px] rounded-full bg-white ring-4 ring-brand-blue shadow-[0_12px_24px_rgba(15,36,76,0.18)] flex items-center justify-center p-2">
-                  <img src={logo323} alt="323 Cleaning Solutions" className="w-full h-full object-contain" />
-                </div>
-              </div>
-
-              {/* Mini info row */}
-              <div className="relative flex justify-center gap-8 sm:gap-16 mb-6 text-[12px] font-semibold text-brand-navy/70 pt-1">
-                <span>Vetted Cleaners</span>
-                <span className="inline-flex items-center gap-1">
-                  5 <Star className="size-3 fill-brand-navy text-brand-navy" /> Service
-                </span>
-              </div>
-
-              {/* Headline */}
-              <h1
-                className="mx-auto font-display font-medium text-brand-navy max-w-[700px] mb-5"
-                style={{
-                  fontSize: "clamp(32px, 4.8vw, 56px)",
-                  lineHeight: 1.12,
-                  letterSpacing: "0",
-                }}
-              >
-                Your #1 {BRAND.region} Exterior Cleaning Service
-              </h1>
-
-              <p className="text-[14px] font-semibold text-brand-navy/80 mb-7">
-                Get Free Quote from a Trusted Cleaning Service
-              </p>
-
-              <form
-                onSubmit={(e) => e.preventDefault()}
-                className="grid grid-cols-1 sm:[grid-template-columns:1.18fr_0.86fr_0.86fr] gap-4 sm:gap-5 mb-7"
-              >
-                <Field placeholder="Name" />
-                <Select options={["1 Bedroom", "2 Bedrooms", "3 Bedrooms", "4+ Bedrooms"]} />
-                <Select options={["1 Bathroom", "2 Bathrooms", "3+ Bathrooms"]} />
-                <Field placeholder="Email Address" type="email" />
-                <Field placeholder="Phone" type="tel" />
-                <Field placeholder="Zip Code" />
-              </form>
-
-              <button
-                type="submit"
-                onClick={(e) => e.preventDefault()}
-                className="inline-flex items-center justify-center rounded-full bg-brand-navy text-white font-extrabold px-10 py-4 text-[14px] min-w-[140px] shadow-soft hover:shadow-[0_12px_25px_rgba(15,36,76,0.35)] transition"
-              >
-                Get Price
-              </button>
-            </div>
-          </MotionFadeIn>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Field({ placeholder, type = "text" }: { placeholder: string; type?: string }) {
-  return (
-    <input
-      type={type}
-      placeholder={placeholder}
-      className="w-full h-[51px] rounded-[8px] bg-white/95 px-[15px] text-[14px] text-brand-navy placeholder:text-[#777] border border-black/[0.045] shadow-[0_4px_16px_rgba(0,0,0,0.035)] outline-none focus:border-brand-navy/30"
-    />
-  );
-}
-
-function Select({ options }: { options: string[] }) {
-  return (
-    <div className="relative">
-      <select className="w-full h-[51px] appearance-none rounded-[8px] bg-white/95 px-[15px] pr-10 text-[14px] text-[#777] border border-black/[0.045] shadow-[0_4px_16px_rgba(0,0,0,0.035)] outline-none focus:border-brand-navy/30">
-        {options.map((o) => (
-          <option key={o}>{o}</option>
-        ))}
-      </select>
-      <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 size-4 text-brand-navy/50 pointer-events-none" />
-    </div>
-  );
-}
-
-function PremiumIconTile({
+/* ============== SHARED: Simple Icon Wrapper ============== */
+function SimpleIcon({
   Icon,
-  className = "",
-  iconClassName = "size-8",
-  sparkleClassName = "size-4",
+  className = "size-10",
 }: {
   Icon: ComponentType<{ className?: string; strokeWidth?: number }>;
   className?: string;
-  iconClassName?: string;
-  sparkleClassName?: string;
 }) {
   return (
-    <span
-      className={`relative flex items-center justify-center rounded-[1.35rem] bg-[linear-gradient(145deg,#f8fbff,#e7f0ff)] text-brand-blue shadow-[0_18px_36px_-22px_rgba(15,36,76,0.45)] ring-1 ring-brand-blue/15 ${className}`}
-    >
-      <span className="absolute inset-[2px] rounded-[1.22rem] border border-white/80" />
-      <Icon className={`relative ${iconClassName}`} strokeWidth={1.85} />
-      <Sparkles className={`absolute -right-1 -top-1 fill-white text-brand-blue ${sparkleClassName}`} strokeWidth={2.1} />
+    <span className={`flex items-center justify-center rounded-xl bg-brand-blue/10 text-brand-blue ${className}`}>
+      <Icon className="size-5" strokeWidth={1.8} />
     </span>
   );
 }
 
-/* ============== 2. TRANSFORM ============== */
-function Transform() {
+/* ============== FORM HELPERS ============== */
+function Field({
+  placeholder,
+  type = "text",
+  value,
+  onChange,
+  required = false,
+}: {
+  placeholder: string;
+  type?: string;
+  value?: string;
+  onChange?: (val: string) => void;
+  required?: boolean;
+}) {
   return (
-    <section className="container-x mx-auto max-w-screen-2xl py-14 md:py-16">
-      <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-center">
-        <MotionFadeIn>
-          <p className="text-xs font-bold tracking-[0.22em] uppercase text-brand-green-deep">Who we are</p>
-          <h2 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.05] text-brand-navy">
-            Transform Your Space <br /> Into a Sanctuary
-          </h2>
-          <p className="mt-5 text-[15px] text-brand-navy/70 leading-relaxed max-w-lg">
-            From dust-free baseboards to streak-free mirrors, our vetted cleaners bring back the calm you deserve.
-            Recurring or one-time — we tailor every visit to your home.
-          </p>
+    <input
+      type={type}
+      placeholder={placeholder}
+      value={value}
+      onChange={(e) => onChange?.(e.target.value)}
+      required={required}
+      className="w-full lg:w-auto flex-1 h-[46px] rounded-lg bg-gray-50 px-4 text-sm text-brand-navy placeholder:text-gray-400 border border-gray-200 outline-none focus:border-brand-navy/30 focus:ring-1 focus:ring-brand-navy/10 transition"
+    />
+  );
+}
 
-          <div className="mt-7 space-y-3 max-w-md">
-            <Accordion type="single" collapsible className="space-y-3">
-              {[
-                { q: "Experienced & background-checked", a: "Every cleaner is vetted, insured, and trained on our 50-point checklist." },
-                { q: "Eco-friendly products on request", a: "Plant-based supplies safe for kids, pets, and surfaces." },
-              ].map((it, i) => (
-                <AccordionItem
-                  key={i}
-                  value={`t-${i}`}
-                  className="rounded-2xl bg-brand-yellow px-5 border-0 data-[state=open]:shadow-yellow"
-                >
-                  <AccordionTrigger className="text-left font-bold text-white hover:no-underline py-4">
-                    {it.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-white/85 pb-4 text-sm">{it.a}</AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
+function DarkField({
+  placeholder,
+  type = "text",
+  value,
+  onChange,
+  required = false,
+}: {
+  placeholder: string;
+  type?: string;
+  value?: string;
+  onChange?: (val: string) => void;
+  required?: boolean;
+}) {
+  return (
+    <input
+      type={type}
+      placeholder={placeholder}
+      value={value}
+      onChange={(e) => onChange?.(e.target.value)}
+      required={required}
+      className="w-full lg:w-auto flex-1 h-[46px] rounded-lg bg-white/10 backdrop-blur px-4 text-sm text-white placeholder:text-white/50 border border-white/15 outline-none focus:border-brand-blue/50 focus:ring-1 focus:ring-brand-blue/20 transition"
+    />
+  );
+}
 
-          <Link
-            to="/about"
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-brand-yellow text-white px-7 py-3.5 text-sm font-bold shadow-yellow hover:shadow-elevated transition"
+function Select({
+  options,
+  value,
+  onChange,
+}: {
+  options: string[];
+  value?: string;
+  onChange?: (val: string) => void;
+}) {
+  return (
+    <div className="relative flex-1 lg:w-auto">
+      <select
+        value={value}
+        onChange={(e) => onChange?.(e.target.value)}
+        className="w-full h-[46px] appearance-none rounded-lg bg-gray-50 px-4 pr-10 text-sm text-brand-navy border border-gray-200 outline-none focus:border-brand-navy/30 transition"
+      >
+        {options.map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
+      </select>
+      <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-gray-400 pointer-events-none" />
+    </div>
+  );
+}
+
+function DarkSelect({
+  options,
+  value,
+  onChange,
+}: {
+  options: string[];
+  value?: string;
+  onChange?: (val: string) => void;
+}) {
+  return (
+    <div className="relative flex-1 lg:w-auto">
+      <select
+        value={value}
+        onChange={(e) => onChange?.(e.target.value)}
+        className="w-full h-[46px] appearance-none rounded-lg bg-white/10 backdrop-blur px-4 pr-10 text-sm text-white border border-white/15 outline-none focus:border-brand-blue/50 transition"
+      >
+        {options.map((o) => (
+          <option key={o} value={o} className="text-brand-navy bg-white">
+            {o}
+          </option>
+        ))}
+      </select>
+      <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-white/50 pointer-events-none" />
+    </div>
+  );
+}
+
+/* ============== 1. HERO — Cinematic 3-Slide ============== */
+const HERO_SLIDES = [
+  {
+    image: heroImg,
+    position: "center 36%",
+    tag: "Exterior Cleaning",
+    headline: "Pristine exteriors,\nevery season.",
+    sub: "Soft-wash, window, and pressure cleaning — West Michigan's most trusted team.",
+  },
+  {
+    image: heroImg2,
+    position: "center 40%",
+    tag: "House Washing",
+    headline: "Your home deserves\nto shine.",
+    sub: "Gentle low-pressure methods that protect your siding while removing years of grime.",
+  },
+  {
+    image: heroImg3,
+    position: "center 30%",
+    tag: "Meet the Team",
+    headline: "Local pros,\nreal results.",
+    sub: "Licensed, insured, and background-checked technicians who care about your property.",
+  },
+];
+
+function Hero() {
+  const [current, setCurrent] = useState(0);
+  const [name, setName] = useState("");
+  const [service, setService] = useState("Window Cleaning");
+  const [stories, setStories] = useState("2 Stories");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [zip, setZip] = useState("");
+
+  // Auto-rotate slides every 6s
+  const next = useCallback(() => setCurrent((c) => (c + 1) % HERO_SLIDES.length), []);
+  useEffect(() => {
+    const id = setInterval(next, 6000);
+    return () => clearInterval(id);
+  }, [next]);
+
+  const slide = HERO_SLIDES[current];
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name || !email || !phone) {
+      alert("Please fill in your Name, Email, and Phone number.");
+      return;
+    }
+    const subject = encodeURIComponent(`Quick Quote Request — ${service}`);
+    const body = encodeURIComponent(
+      [
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Email: ${email}`,
+        `Zip Code: ${zip || "Not provided"}`,
+        `Service Needed: ${service}`,
+        `Home Stories: ${stories}`,
+      ].join("\n")
+    );
+    window.location.href = `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
+  };
+
+  return (
+    <section className="relative">
+      {/* Full-viewport hero */}
+      <div className="relative flex min-h-[88svh] flex-col justify-end md:min-h-[100svh]">
+        {/* Stacked slide images with crossfade */}
+        {HERO_SLIDES.map((s, i) => (
+          <div
+            key={i}
+            className="absolute inset-0 transition-opacity duration-[1.4s] ease-in-out"
+            style={{ opacity: i === current ? 1 : 0 }}
           >
-            Learn More <ArrowRight className="size-4" />
-          </Link>
-        </MotionFadeIn>
-
-        <MotionFadeIn delay={0.1}>
-          <div className="relative rounded-[2rem] overflow-hidden shadow-elevated aspect-[4/3]">
-            <img src={transformImg} alt="Cleaner with vacuum" className="w-full h-full object-cover" loading="lazy" width={1280} height={960} />
+            <img
+              src={s.image}
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover"
+              style={{ objectPosition: s.position }}
+              width={1920}
+              height={1080}
+            />
           </div>
-        </MotionFadeIn>
+        ))}
+
+        {/* Dark cinematic overlay — heavier at bottom for text */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-transparent" />
+
+        {/* Content — small, bottom-left, premium editorial feel */}
+        <div className="relative container-x mx-auto max-w-screen-2xl w-full pb-8 pt-36 sm:pb-14 sm:pt-48">
+          <div className="max-w-xl">
+            {/* Slide tag */}
+            <motion.p
+              key={`tag-${current}`}
+              initial={{ opacity: 0, x: -12 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5 }}
+              className="text-[11px] font-semibold tracking-[0.25em] uppercase text-brand-blue mb-4"
+            >
+              {slide.tag}
+            </motion.p>
+
+            {/* Headline — intentionally smaller, editorial */}
+            <motion.h1
+              key={`h-${current}`}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.1] whitespace-pre-line"
+            >
+              {slide.headline}
+            </motion.h1>
+
+            {/* Subtext */}
+            <motion.p
+              key={`sub-${current}`}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.25 }}
+              className="mt-4 text-sm sm:text-base text-white/60 max-w-md leading-relaxed"
+            >
+              {slide.sub}
+            </motion.p>
+
+            {/* CTAs */}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a
+                href="#quote-bar"
+                className="hidden items-center gap-2 rounded-full bg-brand-blue px-7 py-3 text-sm font-bold text-white shadow-accent transition hover:opacity-90 md:inline-flex btn-shimmer"
+              >
+                Get Free Quote <ArrowRight className="size-4" />
+              </a>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-brand-blue px-6 py-3 text-sm font-bold text-white shadow-accent transition hover:opacity-90 md:hidden"
+              >
+                Get Free Quote <ArrowRight className="size-4" />
+              </Link>
+              <a
+                href={BRAND.phoneHref}
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur text-white border border-white/15 px-6 py-3 text-sm font-medium hover:bg-white/20 transition"
+              >
+                <Phone className="size-4" /> {BRAND.phone}
+              </a>
+            </div>
+          </div>
+
+          {/* Slide indicators + stats — bottom bar */}
+          <div className="mt-10 flex items-end justify-between gap-6">
+            {/* Slide dots */}
+            <div className="flex items-center gap-2">
+              {HERO_SLIDES.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setCurrent(i)}
+                  className={`transition-all duration-500 rounded-full ${
+                    i === current
+                      ? "w-8 h-1.5 bg-brand-blue"
+                      : "w-1.5 h-1.5 bg-white/30 hover:bg-white/50"
+                  }`}
+                  aria-label={`Slide ${i + 1}`}
+                />
+              ))}
+              <span className="ml-3 text-xs text-white/40 tabular-nums font-medium">
+                {String(current + 1).padStart(2, "0")} / {String(HERO_SLIDES.length).padStart(2, "0")}
+              </span>
+            </div>
+
+            {/* Glassmorphic stat chips */}
+            <div className="hidden sm:flex items-center gap-4">
+              {[
+                { value: "500+", label: "Homes" },
+                { value: "4.9★", label: "Google" },
+                { value: "100%", label: "Guaranteed" },
+              ].map((s) => (
+                <div
+                  key={s.label}
+                  className="rounded-xl bg-white/8 backdrop-blur border border-white/10 px-4 py-2.5 text-center"
+                >
+                  <p className="font-display text-lg font-bold text-white leading-none">{s.value}</p>
+                  <p className="text-[10px] text-white/50 tracking-wider uppercase mt-1">{s.label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Dark navy inline quote bar */}
+      <div id="quote-bar" className="relative hidden bg-brand-navy md:block">
+        <div className="container-x mx-auto max-w-screen-2xl py-5">
+          <form
+            onSubmit={handleSubmit}
+            className="flex flex-col lg:flex-row items-stretch lg:items-center gap-3"
+          >
+            <DarkField placeholder="Name" value={name} onChange={setName} required />
+            <DarkSelect
+              options={["Window Cleaning", "House Soft-Wash", "Pressure Washing", "Gutter Cleaning", "Roof Washing", "Deck & Fence Cleaning", "Multiple Services"]}
+              value={service}
+              onChange={setService}
+            />
+            <DarkSelect
+              options={["1 Story", "2 Stories", "3+ Stories"]}
+              value={stories}
+              onChange={setStories}
+            />
+            <DarkField placeholder="Email" type="email" value={email} onChange={setEmail} required />
+            <DarkField placeholder="Phone" type="tel" value={phone} onChange={setPhone} required />
+            <DarkField placeholder="Zip Code" value={zip} onChange={setZip} />
+            <button
+              type="submit"
+              className="shrink-0 rounded-xl bg-brand-blue text-white font-bold px-8 py-3.5 text-sm shadow-accent hover:opacity-90 transition cursor-pointer whitespace-nowrap"
+            >
+              Get Quote
+            </button>
+          </form>
+        </div>
       </div>
     </section>
   );
 }
 
-/* ============== 3. SERVICES ============== */
+/* ============== 2. TRUST STRIP ============== */
+function TrustStrip() {
+  const badges = [
+    { icon: ShieldCheck, text: "Licensed & Insured" },
+    { icon: Star, text: "5-Star Google Rating" },
+    { icon: Leaf, text: "Eco-Safe Products" },
+    { icon: Check, text: "100% Satisfaction" },
+  ];
+
+  return (
+    <section className="bg-brand-navy border-t border-white/5">
+      <div className="container-x mx-auto max-w-screen-2xl py-3 sm:py-5">
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:gap-x-10 sm:gap-y-3">
+          {badges.map((b) => (
+            <div key={b.text} className="flex items-center gap-2.5 text-white/80">
+              <b.icon className="size-4 text-brand-blue" strokeWidth={2} />
+              <span className="text-xs font-medium tracking-wide sm:text-sm">{b.text}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============== 3. SERVICES — Premium Card Grid ============== */
 function Services() {
   const items = [
     {
-      icon: Home,
-      title: "House",
-      title2: "Cleaning",
-      image: svcHouse,
-    },
-    {
-      icon: Building2,
-      title: "Office",
-      title2: "Cleaning",
-      image: svcOffice,
-    },
-    {
       icon: Sparkles,
-      title: "Deep",
-      title2: "Cleaning",
-      image: svcDeep,
+      title: "Window Cleaning",
+      desc: "Streak-free interior and exterior window cleaning for crystal-clear views every season.",
+      image: svcWindow,
+      metric: "Crystal-clear finish",
+      slug: "/services/window-cleaning",
     },
     {
-      icon: Truck,
-      title: "Move In Out",
-      title2: "Cleaning",
-      image: svcMove,
+      icon: Home,
+      title: "House Soft-Wash",
+      desc: "Gentle low-pressure wash that lifts dirt, algae, and mildew without damaging siding.",
+      image: svcHouseWash,
+      metric: "Siding-safe process",
+      slug: "/services/house-washing",
+    },
+    {
+      icon: Droplets,
+      title: "Pressure Washing",
+      desc: "Heavy-duty cleaning for driveways, sidewalks, patios, and concrete surfaces.",
+      image: svcPressure,
+      metric: "Concrete revival",
+      slug: "/services/pressure-washing",
+    },
+    {
+      icon: Shovel,
+      title: "Gutter Cleaning",
+      desc: "Complete gutter clear-outs plus exterior brightening for a like-new finish.",
+      image: svcGutter,
+      metric: "Flow restored",
+      slug: "/services/gutter-cleaning",
     },
   ];
-  return (
-    <section className="container-x mx-auto max-w-screen-2xl py-14">
-      <MotionFadeIn>
-        <div className="inline-flex items-center gap-2">
-          <p className="text-xs font-bold tracking-[0.22em] uppercase text-brand-navy">Our Services</p>
-          <svg width="28" height="14" viewBox="0 0 28 14" fill="none" aria-hidden className="text-brand-green-deep">
-            <path d="M2 11 L8 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            <path d="M11 12 L18 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            <path d="M20 11 L26 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
-        </div>
-        <h2 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] text-brand-navy max-w-2xl">
-          Here's What We Can<br />Do for You
-        </h2>
-      </MotionFadeIn>
 
-      <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+  return (
+    <section className="relative overflow-hidden bg-white">
+      <div className="container-x mx-auto max-w-screen-2xl py-14 md:py-28">
+        <MotionFadeIn>
+          <div className="grid gap-8 lg:grid-cols-[0.95fr_1fr] lg:items-end">
+            <div>
+              <p className="text-xs font-black tracking-[0.24em] uppercase text-brand-blue">Our Services</p>
+              <h2 className="mt-3 max-w-3xl font-display text-4xl font-black leading-[1.02] text-brand-navy sm:text-5xl lg:text-6xl">
+                Exterior cleaning built for a showroom finish.
+              </h2>
+            </div>
+            <div className="hidden gap-3 sm:grid sm:grid-cols-3">
+              {[
+                ["5-star", "rated local crew"],
+                ["Insured", "on every project"],
+                ["24 hr", "quote response"],
+              ].map(([value, label]) => (
+                <div key={label} className="rounded-2xl border border-brand-navy/10 bg-[var(--section-warm)] px-5 py-4">
+                  <p className="font-display text-2xl font-black leading-none text-brand-navy">{value}</p>
+                  <p className="mt-1 text-xs font-bold uppercase tracking-[0.14em] text-brand-navy/45">{label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </MotionFadeIn>
+
+        <div className="mt-8 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-5 xl:grid-cols-4">
         {items.map((s, i) => (
           <MotionFadeIn key={s.title} delay={i * 0.08}>
-            <article className="group relative h-full rounded-[1.75rem] p-3 pb-6 ring-1 ring-brand-navy/10 bg-white shadow-card hover:shadow-elevated transition-shadow flex flex-col">
-              {/* Image with rounded corners */}
-              <div className="relative overflow-hidden rounded-[1.4rem] aspect-[5/4]">
+            <article className="group grid h-full grid-cols-[7.5rem_1fr] overflow-hidden rounded-2xl bg-white text-brand-navy shadow-card ring-1 ring-brand-navy/10 transition-all duration-500 hover:-translate-y-1 hover:shadow-elevated sm:grid-cols-[10rem_1fr] md:flex md:min-h-[28rem] md:flex-col">
+              <div className="relative min-h-full overflow-hidden md:h-56 md:min-h-0 xl:h-52">
                 <img
                   src={s.image}
-                  alt={`${s.title} ${s.title2}`}
+                  alt={s.title}
                   loading="lazy"
-                  width={800}
-                  height={640}
-                  className="absolute inset-0 h-full w-full object-cover"
+                  width={640}
+                  height={480}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                {/* Icon chip overlapping top-left */}
-                <PremiumIconTile Icon={s.icon} className="absolute top-3 left-3 size-14 rounded-[1.1rem]" iconClassName="size-6" />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/55 via-transparent to-transparent" />
+                <div className="absolute left-4 top-4 hidden items-center gap-2 md:flex">
+                  <span className="flex size-11 items-center justify-center rounded-xl bg-white/95 text-brand-blue shadow-soft backdrop-blur">
+                    <s.icon className="size-5" strokeWidth={1.8} />
+                  </span>
+                  <span className="rounded-full bg-white/90 px-3 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-brand-navy shadow-soft backdrop-blur">
+                    {s.metric}
+                  </span>
+                </div>
               </div>
 
-              {/* Title */}
-              <h3 className="mt-4 px-3 font-display text-2xl font-extrabold leading-tight text-brand-navy">
-                {s.title}<br />{s.title2}
-              </h3>
+              <div className="flex flex-1 flex-col justify-between p-4 sm:p-5 md:p-6">
+                <div>
+                  <h3 className="font-display text-xl font-black leading-tight text-brand-navy md:text-2xl">
+                    {s.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-brand-navy/70 md:mt-3 md:text-[15px]">
+                    {s.desc}
+                  </p>
+                </div>
 
-              {/* Learn more pill button */}
-              <Link
-                to="/services"
-                className="mx-3 mt-5 inline-flex items-center justify-between gap-2 rounded-full bg-brand-silver/40 pl-5 pr-1.5 py-1.5 text-sm font-semibold text-brand-navy ring-1 ring-brand-navy/10 hover:bg-brand-silver/70 transition-colors"
-              >
-                Learn more
-                <span className="inline-flex size-8 items-center justify-center rounded-full bg-brand-navy text-white">
-                  <ChevronRight className="size-4" />
-                </span>
-              </Link>
+                <Link
+                  to={s.slug}
+                  className="mt-4 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-brand-navy px-4 text-xs font-black text-white shadow-soft transition-all hover:-translate-y-0.5 hover:bg-brand-blue md:mt-7 md:h-11 md:text-sm"
+                >
+                  View service <ArrowRight className="size-4" />
+                </Link>
+              </div>
             </article>
           </MotionFadeIn>
         ))}
+        </div>
       </div>
-
-      {/* Satisfaction guarantee strip below the grid */}
-      <MotionFadeIn delay={0.3}>
-        <article className="mt-8 rounded-[1.75rem] bg-brand-navy text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5">
-          <PremiumIconTile Icon={ShieldCheck} className="size-12 shrink-0 rounded-2xl" iconClassName="size-5" />
-          <div className="flex-1">
-            <h3 className="font-display text-2xl font-extrabold leading-tight">100% Satisfaction Guarantee</h3>
-            <p className="mt-1.5 text-sm text-white/85">
-              If you're not happy with any area, we'll re-clean it free within 24 hours.
-            </p>
-          </div>
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-white text-brand-navy px-5 py-2.5 text-xs font-bold shadow-soft self-start sm:self-auto whitespace-nowrap"
-          >
-            Read More <ArrowRight className="size-3" />
-          </Link>
-        </article>
-      </MotionFadeIn>
     </section>
   );
 }
 
-/* ============== 4. EXPECT (yellow pills) ============== */
-function Expect() {
-  const cards = [
-    { top: "Weekly Services", main: "30% OFF!", big: false },
-    { top: "Big Savings On", main: "Recurring Services", big: true },
-    { top: "Bi-Weekly Services", main: "25% OFF!", big: false },
+/* ============== 4. TRANSFORM — Offset Asymmetric Layout ============== */
+function Transform() {
+  const benefits = [
+    { num: "01", label: "Fully Licensed & Insured", desc: "Complete liability and workers' comp coverage on every job — your property is always protected." },
+    { num: "02", label: "Safe Soft-Wash Technology", desc: "Low-pressure washing with eco-safe detergents — no damage to siding or landscaping." },
+    { num: "03", label: "Meticulous Attention to Detail", desc: "Frames, tracks, edges — we handle the spots most crews skip." },
   ];
 
   return (
-    <section className="container-x mx-auto max-w-screen-2xl py-16 md:py-20">
-      <MotionFadeIn>
-        <p className="text-center text-xs font-bold tracking-[0.22em] uppercase text-brand-green-deep">Our Process</p>
-        <h2 className="mt-4 text-center font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold leading-[1.05] text-brand-navy">
-          What to Expect From 323 <br /> Cleaning Solutions
-        </h2>
-      </MotionFadeIn>
+    <section className="bg-[var(--section-warm)]">
+      <div className="container-x mx-auto max-w-screen-2xl py-20 md:py-28">
+        <div className="grid lg:grid-cols-[1fr_1.2fr] gap-10 lg:gap-20 items-center">
+          <MotionFadeIn>
+            <p className="text-xs font-bold tracking-[0.22em] uppercase text-brand-blue">Who we are</p>
+            <h2 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.05] text-brand-navy">
+              Restore Your Home's <br /> Curb Appeal
+            </h2>
+            <p className="mt-5 text-[15px] text-brand-navy/70 leading-relaxed max-w-lg">
+              From sparkling windows to mildew-free siding, our team restores your property's shine
+              with professional-grade care.
+            </p>
 
-      <div className="relative mt-16 grid sm:grid-cols-3 gap-8 max-w-5xl mx-auto px-4">
-        {cards.map((c, i) => {
-          return (
-            <MotionFadeIn key={c.top} delay={i * 0.12} y={18}>
-              <div className="relative">
-                <span
-                  className="absolute top-[-23px] left-1/2 -translate-x-1/2 z-10 flex size-14 items-center justify-center rounded-full bg-white shadow-[0_16px_30px_-16px_rgba(15,36,76,0.35)] ring-1 ring-brand-navy/5"
-                >
-                  <motion.svg
-                    viewBox="0 0 24 24"
-                    className="size-6 text-brand-blue"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    initial={{ scale: 0.82, opacity: 0 }}
-                    whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.55, delay: 0.18 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <motion.path
-                      d="M5 12l5 5L20 7"
-                      initial={{ pathLength: 0 }}
-                      whileInView={{ pathLength: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.75, delay: 0.28 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                    />
-                  </motion.svg>
-                </span>
-                <motion.article
-                  className={`relative min-h-[172px] px-6 pt-14 pb-10 text-center text-brand-navy overflow-hidden ${c.big ? "sm:min-h-[190px]" : ""}`}
-                  style={{
-                    background:
-                      "linear-gradient(160deg, #ffffff 0%, #eef4ff 35%, #cddfff 100%)",
-                    boxShadow:
-                      "0 26px 58px -30px oklch(0.35 0.12 258 / 0.42), inset 0 1px 0 rgba(255,255,255,0.88)",
-                    border: "1px solid oklch(0.55 0.18 255 / 0.18)",
-                    borderRadius: "28px",
-                    clipPath: "polygon(0 0, 100% 0, 100% 82%, 74% 88%, 50% 94%, 26% 88%, 0 82%)",
-                  }}
-                  whileHover={{ y: -6 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_100%,rgba(255,255,255,0.72),transparent_58%)]" />
-                  <p className={`relative font-display ${c.big ? "text-2xl" : "text-xl"} font-semibold leading-tight`}>{c.top}</p>
-                  <p className={`relative mt-3 font-display ${c.big ? "text-4xl" : "text-3xl"} font-black bg-gradient-to-br from-brand-navy to-brand-blue bg-clip-text text-transparent`}>{c.main}</p>
-                </motion.article>
+            {/* Numbered benefits with vertical connector */}
+            <div className="mt-10 relative">
+              {/* Vertical line */}
+              <div className="absolute left-5 top-0 bottom-0 w-px bg-brand-navy/10" />
+
+              <div className="space-y-8">
+                {benefits.map((b) => (
+                  <div key={b.num} className="flex items-start gap-6 relative">
+                    <span className="relative z-10 font-display text-5xl font-black text-brand-blue/15 leading-none select-none shrink-0 w-10 text-center">
+                      {b.num}
+                    </span>
+                    <div className="pt-2">
+                      <p className="font-display text-base font-bold text-brand-navy">{b.label}</p>
+                      <p className="mt-1 text-sm text-brand-navy/60 leading-relaxed">{b.desc}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
-            </MotionFadeIn>
-          );
-        })}
+            </div>
+
+            <Link
+              to="/about"
+              className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-navy transition-colors"
+            >
+              About our process <ArrowRight className="size-4" />
+            </Link>
+          </MotionFadeIn>
+
+          <MotionFadeIn delay={0.1}>
+            <div className="relative lg:-mt-8">
+            <div className="rounded-2xl overflow-hidden shadow-elevated aspect-[16/10] lg:aspect-[5/4]">
+              <img src={transformImg} alt="Professional exterior house washing" className="w-full h-full object-cover" loading="lazy" width={1280} height={960} />
+            </div>
+            </div>
+          </MotionFadeIn>
+        </div>
       </div>
     </section>
   );
 }
 
-/* ============== 5. HOW IT WORKS ============== */
+/* ============== 5. HOW IT WORKS — Timeline ============== */
 function HowItWorks() {
   const steps = [
     {
       icon: Calendar,
-      title: "1. Book a Cleaning",
-      text: "Easily book an appointment using your computer or phone.",
-      side: "right" as const,
+      num: "01",
+      title: "Request a Quote",
+      text: "Request a quote online or by phone — takes under a minute.",
     },
     {
       icon: Check,
-      title: "2. Get a Confirmation",
-      text: "Fully insured & bonded cleaners will deliver the quality services that you expect.",
-      side: "left" as const,
+      num: "02",
+      title: "Get a Clear Estimate",
+      text: "We send a transparent, itemized estimate within 24 hours. No hidden fees.",
     },
     {
       icon: Sparkles,
-      title: "3. Cleaners Arrives",
-      text: "Take back your free time by doing more of what you enjoy and less of what you don't.",
-      side: "right" as const,
+      num: "03",
+      title: "Property Transformed",
+      text: "Our insured team arrives on time and restores your property's shine.",
     },
   ];
 
   return (
-    <section className="container-x mx-auto max-w-screen-2xl py-16 md:py-20">
+    <section className="container-x mx-auto max-w-screen-2xl py-20 md:py-28">
       <MotionFadeIn>
-        <h2 className="text-center font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy">
-          How Does it Work?
+        <p className="text-center text-xs font-bold tracking-[0.22em] uppercase text-brand-blue">The Process</p>
+        <h2 className="mt-3 text-center font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy">
+          How It Works
         </h2>
       </MotionFadeIn>
 
-      <div className="relative mt-12 min-h-[860px] max-w-5xl mx-auto px-4">
-        <svg
-          aria-hidden
-          viewBox="0 0 760 900"
-          preserveAspectRatio="none"
-          className="hidden md:block absolute left-1/2 top-2 h-[830px] w-[250px] -translate-x-1/2 text-brand-navy/40 pointer-events-none"
-        >
-          <path
-            d="M 390 0 C 380 120 300 250 300 385 C 300 545 470 585 480 725 C 488 810 430 860 395 900"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeDasharray="10 13"
-            strokeLinecap="round"
-          />
-        </svg>
+      <div className="relative mt-16 max-w-5xl mx-auto">
+        {/* Connecting line */}
+        <div className="hidden md:block absolute top-16 left-[16.67%] right-[16.67%] h-px bg-brand-navy/10" />
 
-        <div className="relative grid gap-y-14 md:block">
+        {/* Horizontal scroll on mobile, grid on desktop */}
+        <div className="flex md:grid md:grid-cols-3 gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
           {steps.map((s, i) => (
-            <MotionFadeIn
-              key={s.title}
-              delay={i * 0.12}
-              y={18}
-              className={
-                s.side === "right"
-                  ? "md:absolute md:right-[8%] md:w-[24rem] md:top-[120px] text-center"
-                  : "md:absolute md:left-[8%] md:w-[24rem] md:top-[350px] text-center"
-              }
-            >
-              <motion.div
-                whileHover={{ y: -5 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className={i === 2 ? "md:mt-[440px]" : ""}
-              >
-                <PremiumIconTile Icon={s.icon} className="mx-auto size-24" iconClassName="size-10" />
-                <h3 className="mt-6 font-display text-2xl sm:text-[2rem] font-extrabold leading-tight text-brand-navy">{s.title}</h3>
-                <p className="mt-4 text-sm sm:text-base text-brand-navy/70 leading-relaxed max-w-xs mx-auto">{s.text}</p>
-              </motion.div>
+            <MotionFadeIn key={s.title} delay={i * 0.12}>
+              <div className="text-center min-w-[280px] md:min-w-0 snap-center">
+                {/* Large background step number */}
+                <div className="relative mx-auto mb-1">
+                  <span className="block text-8xl font-display font-black text-brand-navy/[0.06] leading-none select-none">
+                    {s.num}
+                  </span>
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 inline-flex size-14 items-center justify-center rounded-2xl bg-brand-blue/10 text-brand-blue ring-4 ring-white">
+                    <s.icon className="size-6" strokeWidth={1.6} />
+                  </span>
+                </div>
+                <p className="mt-6 text-xs font-bold tracking-widest uppercase text-brand-blue mb-2">Step {s.num}</p>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-brand-navy">{s.title}</h3>
+                <p className="mt-3 text-sm text-brand-navy/65 leading-relaxed max-w-xs mx-auto">{s.text}</p>
+              </div>
             </MotionFadeIn>
           ))}
         </div>
+      </div>
 
-        <div className="mt-12 text-center md:absolute md:left-1/2 md:bottom-4 md:-translate-x-1/2">
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-brand-navy text-white px-9 py-4 text-sm font-bold shadow-[0_18px_38px_-16px_rgba(15,36,76,0.5)] hover:bg-brand-green-deep transition-colors"
-          >
-            Book Your Service <ArrowRight className="size-4" />
-          </Link>
-        </div>
+      <div className="mt-14 text-center">
+        <Link
+          to="/contact"
+          className="inline-flex items-center gap-2 rounded-full bg-brand-navy text-white px-9 py-4 text-sm font-bold shadow-soft hover:bg-brand-blue transition-colors"
+        >
+          Book Your Service <ArrowRight className="size-4" />
+        </Link>
       </div>
     </section>
   );
 }
 
-/* ============== 6. DIFFERENCE ============== */
-function Difference() {
-  const bullets = [
-    "Background-checked & insured pros",
-    "Same cleaner every visit",
-    "Eco-safe products on request",
-  ];
-  return (
-    <section className="container-x mx-auto max-w-screen-2xl py-14">
-      <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-center">
-        <MotionFadeIn>
-          <p className="text-xs font-bold tracking-[0.22em] uppercase text-brand-green-deep">Why us</p>
-          <h2 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold leading-[1.05] text-brand-navy">
-            The 323 Cleaning <br /> Difference
-          </h2>
-          <p className="mt-5 text-[15px] text-brand-navy/70 max-w-lg">
-            Friendly faces, fair prices, and a cleaning checklist obsessed with the details.
-          </p>
-          <ul className="mt-7 space-y-4">
-            {bullets.map((b) => (
-              <li key={b} className="flex items-start gap-3">
-                <PremiumIconTile Icon={Check} className="mt-0.5 size-8 rounded-xl shrink-0" iconClassName="size-4" sparkleClassName="hidden" />
-                <span className="text-brand-navy/85 font-medium">{b}</span>
-              </li>
-            ))}
-          </ul>
-        </MotionFadeIn>
-
-        <MotionFadeIn delay={0.1}>
-          <div className="relative">
-            <Leaf className="absolute top-2 left-2 size-14 text-brand-green/70 -rotate-12" />
-            <div className="rounded-[2rem] overflow-hidden shadow-elevated aspect-[4/3]">
-              <img src={teamImg} alt="323 Cleaning Solutions team at work" className="w-full h-full object-cover" loading="lazy" width={1280} height={960} />
-            </div>
-          </div>
-        </MotionFadeIn>
-      </div>
-    </section>
-  );
-}
-
-/* ============== 7. GREEN BAND (B/A + Testimonials) ============== */
-function GreenBand() {
-  return (
-    <section className="px-3 sm:px-5">
-      <div className="relative rounded-[2.5rem] bg-brand-navy text-white px-5 sm:px-8 lg:px-10 pt-8 pb-20 overflow-hidden">
-        <div aria-hidden className="absolute top-0 right-0 size-64 rounded-full bg-white/5 blur-3xl" />
-        <div aria-hidden className="absolute bottom-0 left-0 size-64 rounded-full bg-white/5 blur-3xl" />
-
-        <div className="relative grid lg:grid-cols-2 gap-6 items-center">
-          <MotionFadeIn>
-            <div className="rounded-[1.5rem] bg-white p-2.5 shadow-elevated">
-              <BeforeAfterSlider before={beforeImg} after={afterImg} alt="Before & after living room cleaning" />
-            </div>
-          </MotionFadeIn>
-
-          <MotionFadeIn delay={0.1}>
-            <div className="flex items-center gap-3">
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15 p-2">
-                <img src={logo323} alt="323 Cleaning Solutions" className="h-full w-auto object-contain" />
-              </span>
-              <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-white/70">Testimonials</p>
-            </div>
-            <h2 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold leading-[1.1]">
-              Trusted by Homeowners <br /> Across West Michigan
-            </h2>
-            <div className="mt-4 flex items-center gap-3">
-              <div className="flex items-center gap-0.5 text-brand-gold">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="size-4 fill-brand-gold stroke-brand-gold" />
-                ))}
-              </div>
-              <span className="font-display text-xl font-bold">4.9</span>
-              <span className="text-white/60 text-sm">on Google · 200+ reviews</span>
-            </div>
-            <p className="mt-2.5 text-sm text-white/70 max-w-md">
-              Real, verified reviews from neighbors who trust 323 with their homes.
-            </p>
-            <a
-              href="https://www.google.com/search?q=323+Cleaning+Solutions+West+Michigan+reviews"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-brand-gold hover:opacity-80 transition"
-            >
-              Read all reviews on Google →
-            </a>
-          </MotionFadeIn>
-        </div>
-
-        {/* Floating testimonial panel */}
-        <div className="relative mt-6 w-full">
-          <MotionFadeIn>
-            <GoogleReviewsCarousel />
-          </MotionFadeIn>
-        </div>
-      </div>
-      {/* spacer to accommodate floating panel */}
-    </section>
-  );
-}
-
-/* ============== TRANSFORMATIONS — PREMIUM BEFORE/AFTER CAROUSEL ============== */
+/* ============== 6. TRANSFORMATIONS — Premium Before/After Carousel ============== */
 function TransformationsTeaser() {
   const IMG: Record<string, string> = {
     "ba-driveway-before": baDB,
@@ -659,15 +733,15 @@ function TransformationsTeaser() {
   const current = items[active];
 
   return (
-    <section className="relative container-x mx-auto max-w-screen-2xl py-14 md:py-16">
+    <section className="relative container-x mx-auto max-w-screen-2xl py-12 md:py-20">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-8 md:mb-10">
+      <div className="mb-8 flex flex-col gap-5 md:mb-12 md:flex-row md:items-end md:justify-between">
         <MotionFadeIn>
           <p className="text-xs font-bold tracking-[0.24em] uppercase text-brand-navy/60">
             Real Jobs · Real Results
           </p>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-extrabold leading-[1.05] text-brand-navy max-w-2xl">
-            Before &amp; after, <span className="text-brand-green">drag the slider</span>.
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.05] text-brand-navy max-w-2xl">
+            Before &amp; after, <span className="text-brand-blue">drag the slider</span>.
           </h2>
           <p className="mt-4 text-brand-navy/70 max-w-xl text-[15px] leading-relaxed">
             Every project documented. Slide through actual West Michigan homes our team has transformed — no stock photos, no staging.
@@ -675,7 +749,7 @@ function TransformationsTeaser() {
         </MotionFadeIn>
         <Link
           to="/transformations"
-          className="inline-flex items-center gap-2 rounded-full bg-brand-navy text-white px-7 py-3.5 text-sm font-bold shadow-soft hover:bg-brand-green-deep transition-colors self-start whitespace-nowrap"
+          className="inline-flex items-center gap-2 rounded-full bg-brand-navy text-white px-7 py-3.5 text-sm font-bold shadow-soft hover:bg-brand-blue transition-colors self-start whitespace-nowrap"
         >
           View Full Gallery <ArrowRight className="size-4" />
         </Link>
@@ -683,12 +757,11 @@ function TransformationsTeaser() {
 
       {/* Featured slider with caption rail */}
       <MotionFadeIn>
-        <div className="grid lg:grid-cols-[1.55fr_1fr] gap-6 lg:gap-10 items-stretch">
+        <div className="grid lg:grid-cols-[1.25fr_1fr] gap-6 lg:gap-10 items-stretch">
           {/* Featured slider */}
           <div className="relative">
-            <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-brand-navy/10 via-transparent to-brand-green/10 blur-2xl pointer-events-none" />
-            <div className="relative rounded-[1.75rem] overflow-hidden ring-1 ring-brand-navy/10 shadow-elevated">
-              <BeforeAfterSlider
+              <div className="relative rounded-2xl overflow-hidden ring-1 ring-brand-navy/10 shadow-elevated">
+                <BeforeAfterSlider
                 key={current.slug}
                 before={IMG[current.before] ?? baDB}
                 after={IMG[current.after] ?? baDA}
@@ -700,12 +773,12 @@ function TransformationsTeaser() {
             {current.review && (
               <div
                 key={`rev-${current.slug}`}
-                className="hidden sm:block absolute right-4 bottom-4 lg:right-6 lg:bottom-6 w-[min(22rem,72%)] rounded-2xl bg-white/95 backdrop-blur ring-1 ring-brand-navy/10 shadow-elevated p-5 sm:p-6 animate-in fade-in slide-in-from-bottom-4 duration-500"
+                  className="hidden sm:block absolute right-4 bottom-4 lg:right-6 lg:bottom-6 w-[min(20rem,68%)] rounded-xl bg-white/95 backdrop-blur ring-1 ring-brand-navy/10 shadow-elevated p-4 sm:p-5 animate-in fade-in slide-in-from-bottom-4 duration-500"
               >
                 <svg viewBox="0 0 32 24" aria-hidden className="size-6 text-brand-navy/15 mb-2">
                   <path fill="currentColor" d="M9.6 0C4.3 0 0 4.3 0 9.6V24h12V12H6c0-3.3 2.7-6 6-6V0H9.6Zm20 0C24.3 0 20 4.3 20 9.6V24h12V12h-6c0-3.3 2.7-6 6-6V0h-2.4Z" />
                 </svg>
-                <p className="font-display text-[15px] sm:text-base leading-snug text-brand-navy font-semibold">
+	                <p className="font-display text-sm sm:text-[15px] leading-snug text-brand-navy font-semibold">
                   {current.review.quote}
                 </p>
                 <div className="mt-4 flex items-center gap-3">
@@ -729,12 +802,12 @@ function TransformationsTeaser() {
           </div>
 
           {/* Caption + selector */}
-          <div className="flex flex-col justify-between gap-6">
-            <div className="rounded-[1.75rem] bg-white ring-1 ring-brand-navy/10 shadow-card p-6 sm:p-8">
+	          <div className="flex flex-col justify-between gap-5">
+            <div className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-brand-navy/10 sm:p-8">
               <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-navy bg-brand-silver rounded-full px-3 py-1.5">
                 {current.service}
               </span>
-              <h3 className="mt-4 font-display text-2xl sm:text-3xl font-extrabold leading-tight text-brand-navy">
+              <h3 className="mt-4 font-display text-2xl sm:text-3xl font-bold leading-tight text-brand-navy">
                 {current.label}
               </h3>
               <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-navy/70">
@@ -762,14 +835,14 @@ function TransformationsTeaser() {
                 <button
                   type="button"
                   onClick={() => setActive((a) => (a + 1) % items.length)}
-                  className="inline-flex items-center justify-center size-11 rounded-full bg-brand-navy text-white hover:bg-brand-green-deep transition-colors"
+                  className="inline-flex items-center justify-center size-11 rounded-full bg-brand-navy text-white hover:bg-brand-blue transition-colors"
                   aria-label="Next transformation"
                 >
                   <ArrowRight className="size-4" />
                 </button>
                 <Link
                   to="/transformations"
-                  className="ml-auto inline-flex items-center gap-2 text-sm font-bold text-brand-navy hover:text-brand-green-deep transition-colors"
+                  className="ml-auto inline-flex items-center gap-2 text-sm font-bold text-brand-navy hover:text-brand-blue transition-colors"
                 >
                   See all <ChevronRight className="size-4" />
                 </Link>
@@ -777,7 +850,7 @@ function TransformationsTeaser() {
             </div>
 
             {/* Thumbnail rail */}
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="hidden grid-cols-3 gap-2.5 sm:grid">
               {items.map((it, i) => {
                 const isActive = i === active;
                 return (
@@ -817,54 +890,281 @@ function TransformationsTeaser() {
   );
 }
 
-/* ============== 8. ESTIMATE ============== */
-function Estimate() {
-  return (
-    <section className="container-x mx-auto max-w-screen-2xl py-14">
-      <div className="relative rounded-[2rem] overflow-hidden">
-        <img src={estimateImg} alt="Cleaner with supplies" className="absolute inset-0 w-full h-full object-cover" loading="lazy" width={1280} height={960} />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-black/30" />
+/* ============== 7. DIFFERENCE — Dark Navy with 323 Watermark ============== */
+function Difference() {
+  const bullets = [
+    "Licensed, bonded & fully insured",
+    "Safe, low-pressure soft-wash methods",
+    "100% satisfaction guarantee",
+    "Before & after photos every job",
+    "Transparent, itemized pricing",
+  ];
 
-        <div className="relative grid lg:grid-cols-2 gap-6 p-6 sm:p-8 lg:p-10 min-h-[460px]">
-          <div />
+  return (
+    <section className="bg-brand-navy text-white overflow-hidden">
+      <div className="container-x mx-auto max-w-screen-2xl py-20 md:py-28">
+        <div className="relative grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          {/* 323 watermark */}
+          <div aria-hidden className="absolute -left-8 top-1/2 -translate-y-1/2 text-[12rem] sm:text-[16rem] font-black text-white/[0.03] leading-none select-none pointer-events-none">
+            323
+          </div>
+
           <MotionFadeIn>
-            <div className="rounded-[1.75rem] bg-white/95 backdrop-blur-md p-6 sm:p-8 shadow-elevated">
-              <h3 className="font-display text-3xl font-extrabold text-brand-navy leading-tight">
-                Get Your Estimate &amp; <br /> Book Now
-              </h3>
-              <form onSubmit={(e) => e.preventDefault()} className="mt-5 grid grid-cols-2 gap-3">
-                <Field placeholder="Name" />
-                <Field placeholder="Phone" type="tel" />
-                <Select options={["1 Bedroom", "2 Bedrooms", "3 Bedrooms", "4+ Bedrooms"]} />
-                <Select options={["1 Bathroom", "2 Bathrooms", "3+ Bathrooms"]} />
-                <Field placeholder="Email" type="email" />
-                <Field placeholder="Zip Code" />
-                <div className="col-span-2 mt-2">
-                  <button
-                    type="submit"
-                    className="w-full rounded-full bg-brand-yellow text-white font-bold py-3.5 shadow-yellow"
-                  >
-                    Submit
-                  </button>
-                </div>
-              </form>
+            <p className="text-xs font-bold tracking-[0.22em] uppercase text-brand-blue">Why us</p>
+            <h2 className="mt-3 font-display text-4xl sm:text-5xl font-bold leading-[1.05] text-white">
+              The 323 Cleaning <br /> Difference
+            </h2>
+            <p className="mt-5 text-[15px] text-white/65 max-w-lg leading-relaxed">
+              Local exterior cleaning experts who treat your home with care, using professional-grade equipment and eco-safe solutions.
+            </p>
+            <ul className="mt-8 space-y-4">
+              {bullets.map((b) => (
+                <li key={b} className="flex items-center gap-3">
+                  <span className="flex size-7 items-center justify-center rounded-full bg-brand-blue text-white shrink-0">
+                    <Check className="size-3.5" strokeWidth={2.5} />
+                  </span>
+                  <span className="text-white/90 font-medium text-[15px]">{b}</span>
+                </li>
+              ))}
+            </ul>
+            <Link
+              to="/about"
+              className="mt-10 inline-flex items-center gap-2 rounded-full bg-brand-blue text-white px-8 py-3.5 text-sm font-bold shadow-accent hover:opacity-90 transition"
+            >
+              About Our Team <ArrowRight className="size-4" />
+            </Link>
+          </MotionFadeIn>
+
+          <MotionFadeIn delay={0.1}>
+            <div className="relative lg:-mt-16">
+              <div className="rounded-2xl overflow-hidden shadow-elevated aspect-[4/3]">
+                <img src={teamImg} alt="323 Cleaning Solutions team at work" className="w-full h-full object-cover" loading="lazy" width={1280} height={960} />
+              </div>
             </div>
           </MotionFadeIn>
         </div>
+      </div>
+    </section>
+  );
+}
 
-        {/* stats strip */}
-        <div className="relative bg-brand-navy text-white px-6 sm:px-10 lg:px-14 py-5 grid grid-cols-3 gap-4 text-center text-sm">
-          {[
-            { end: 100, suffix: "%", l: "Satisfaction", decimals: 0 },
-            { end: 100, suffix: "+", l: "Cleaners", decimals: 0 },
-            { end: 4.9, suffix: "★", l: "Rating", decimals: 1 },
-          ].map((s, i) => (
-            <MotionFadeIn key={s.l} delay={i * 0.12} y={16}>
-              <p className="font-display text-3xl sm:text-4xl font-extrabold text-white">
-                <CountUp end={s.end} suffix={s.suffix} decimals={s.decimals} />
-              </p>
-              <p className="text-white/85 text-xs sm:text-sm mt-1 tracking-wide uppercase">{s.l}</p>
+/* ============== 8. GREEN BAND (B/A + Testimonials) ============== */
+function GreenBand() {
+  return (
+    <section className="px-3 sm:px-5 py-6">
+      <div className="relative rounded-[2.5rem] bg-brand-navy text-white px-5 sm:px-8 lg:px-10 pt-8 pb-20 overflow-hidden">
+        <div aria-hidden className="absolute top-0 right-0 size-64 rounded-full bg-white/5 blur-3xl" />
+        <div aria-hidden className="absolute bottom-0 left-0 size-64 rounded-full bg-white/5 blur-3xl" />
+
+        <div className="relative grid lg:grid-cols-2 gap-6 items-center">
+          <MotionFadeIn>
+            <div className="rounded-[1.5rem] bg-white p-2.5 shadow-elevated">
+              <BeforeAfterSlider before={beforeImg} after={afterImg} alt="Before & after living room cleaning" />
+            </div>
+          </MotionFadeIn>
+
+          <MotionFadeIn delay={0.1}>
+            <div className="flex items-center gap-3">
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15 p-2">
+                <img src={logo323} alt="323 Cleaning Solutions" className="h-full w-auto object-contain" />
+              </span>
+              <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-white/70">Testimonials</p>
+            </div>
+            <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold leading-[1.1]">
+              Trusted by Homeowners <br /> Across West Michigan
+            </h2>
+            <div className="mt-4 flex items-center gap-3">
+              <div className="flex items-center gap-0.5 text-brand-gold">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="size-4 fill-brand-gold stroke-brand-gold" />
+                ))}
+              </div>
+              <span className="font-display text-xl font-bold">4.9</span>
+              <span className="text-white/60 text-sm">on Google · 200+ reviews</span>
+            </div>
+            <p className="mt-2.5 text-sm text-white/70 max-w-md">
+              Real, verified reviews from neighbors who trust 323 with their homes.
+            </p>
+            <a
+              href="https://www.google.com/search?q=323+Cleaning+Solutions+West+Michigan+reviews"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-brand-gold hover:opacity-80 transition"
+            >
+              Read all reviews on Google →
+            </a>
+          </MotionFadeIn>
+        </div>
+
+        {/* Floating testimonial panel */}
+        <div className="relative mt-6 w-full">
+          <MotionFadeIn>
+            <GoogleReviewsCarousel />
+          </MotionFadeIn>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============== 9. ESTIMATE — Dramatic Full-Bleed Form ============== */
+function Estimate() {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [service, setService] = useState("Window Cleaning");
+  const [stories, setStories] = useState("2 Stories");
+  const [email, setEmail] = useState("");
+  const [zip, setZip] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name || !email || !phone) {
+      alert("Please fill in your Name, Email, and Phone number.");
+      return;
+    }
+    const subject = encodeURIComponent(`Free Estimate Request — ${service}`);
+    const body = encodeURIComponent(
+      [
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Email: ${email}`,
+        `Zip Code: ${zip || "Not provided"}`,
+        `Service Needed: ${service}`,
+        `Home Stories: ${stories}`,
+      ].join("\n")
+    );
+    window.location.href = `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
+  };
+
+  return (
+    <section id="quick-quote" className="relative">
+      {/* Full-bleed background */}
+      <div className="relative min-h-0 md:min-h-[560px]">
+        <img src={estimateImg} alt="323 Cleaning Solutions professional concrete cleaning work" className="absolute inset-0 w-full h-full object-cover" loading="lazy" width={1280} height={960} />
+        {/* Navy overlay on left, transparent on right */}
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/85 via-brand-navy/50 to-black/20" />
+
+        <div className="relative container-x mx-auto max-w-screen-2xl py-12 md:py-20">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            {/* Left — headline */}
+            <MotionFadeIn>
+              <div className="max-w-lg">
+                <p className="text-xs font-bold tracking-[0.22em] uppercase text-brand-blue">Free Estimate</p>
+                <h2 className="mt-3 font-display text-4xl sm:text-5xl font-bold leading-[1.05] text-white">
+                  Ready for a<br />Cleaner Home?
+                </h2>
+                <p className="mt-5 text-white/65 text-[15px] leading-relaxed">
+                  Fill out the form and we'll send a transparent, itemized quote within 24 hours. No hidden fees, no pressure.
+                </p>
+              </div>
             </MotionFadeIn>
+
+            {/* Right — form card */}
+            <MotionFadeIn delay={0.1}>
+              <div className="rounded-2xl bg-white/95 backdrop-blur-md p-6 sm:p-8 shadow-elevated">
+                <h3 className="font-display text-2xl font-bold text-brand-navy leading-tight">
+                  Get Your Estimate
+                </h3>
+                <form onSubmit={handleSubmit} className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <Field placeholder="Name" value={name} onChange={setName} required />
+                  <Field placeholder="Phone" type="tel" value={phone} onChange={setPhone} required />
+                  <Select
+                    options={["Window Cleaning", "House Soft-Wash", "Pressure Washing", "Gutter Cleaning", "Roof Washing", "Deck & Fence Cleaning", "Multiple Services"]}
+                    value={service}
+                    onChange={setService}
+                  />
+                  <Select
+                    options={["1 Story", "2 Stories", "3+ Stories"]}
+                    value={stories}
+                    onChange={setStories}
+                  />
+                  <Field placeholder="Email" type="email" value={email} onChange={setEmail} required />
+                  <Field placeholder="Zip Code" value={zip} onChange={setZip} />
+                  <div className="mt-2 sm:col-span-2">
+                    <button
+                      type="submit"
+                      className="w-full rounded-full bg-brand-navy text-white font-bold py-3.5 shadow-soft hover:bg-brand-blue transition-colors cursor-pointer"
+                    >
+                      Submit Request
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </MotionFadeIn>
+          </div>
+        </div>
+      </div>
+
+      {/* Stats counter strip */}
+      <div className="hidden bg-brand-navy px-6 py-6 text-center text-sm text-white sm:grid sm:grid-cols-3 sm:gap-4 sm:px-10 lg:px-14">
+        {[
+          { end: 100, suffix: "%", l: "Satisfaction", decimals: 0 },
+          { end: 500, suffix: "+", l: "Happy Customers", decimals: 0 },
+          { end: 4.9, suffix: "★", l: "Rating", decimals: 1 },
+        ].map((s, i) => (
+          <MotionFadeIn key={s.l} delay={i * 0.12} y={16}>
+            <p className="font-display text-3xl sm:text-4xl font-bold text-white">
+              <CountUp end={s.end} suffix={s.suffix} decimals={s.decimals} />
+            </p>
+            <p className="text-white/85 text-xs sm:text-sm mt-1 tracking-wide uppercase">{s.l}</p>
+          </MotionFadeIn>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ============== 10. FAQ — Clean Accordion ============== */
+function FAQ() {
+  const items = [
+    { q: "What is soft-washing?", a: "Soft-washing is a low-pressure cleaning method that uses specialized detergents to safely remove dirt, algae, mold, and mildew from exterior siding, roofs, and delicate surfaces without the risk of high-pressure water damage." },
+    { q: "Are the detergents you use safe for landscaping and pets?", a: "Yes, our cleaning solutions are eco-safe and biodegradable. We thoroughly rinse all surrounding plant life before, during, and after the cleaning process to ensure no harm to your plants or pets." },
+    { q: "How are your prices calculated?", a: "Our pricing is transparent and based on concrete metrics such as your home's square footage, number of stories, and the specific exterior services selected. We offer free, itemized estimates beforehand." },
+    { q: "Do I need to be home for the service?", a: "No, you do not need to be home. As long as we have access to a working outdoor water supply, all gates are unlocked, and pets are indoors, our team can complete the exterior cleaning and send you before-and-after photos." },
+    { q: "Do you clean window screens and sills?", a: "Yes, our comprehensive window cleaning package includes washing the screens and brushing down sills/tracks so your entire window unit is fresh and clean." },
+    { q: "Are you licensed and insured?", a: "Yes, we are fully licensed and hold comprehensive general liability and workers' compensation insurance to protect your property and our technicians." },
+  ];
+  const left = items.slice(0, 3);
+  const right = items.slice(3);
+
+  return (
+    <section className="bg-[var(--section-warm)]">
+      <div className="container-x mx-auto max-w-screen-2xl py-14 sm:py-24">
+        <MotionFadeIn>
+          <p className="text-center text-xs font-bold tracking-[0.22em] uppercase text-brand-blue">
+            FAQ
+          </p>
+          <h2 className="mt-3 text-center font-display text-3xl font-bold text-brand-navy sm:text-5xl lg:text-6xl">
+            Frequently Asked Questions
+          </h2>
+        </MotionFadeIn>
+
+        <div className="mt-12 grid md:grid-cols-2 gap-4 md:gap-x-5 md:gap-y-4">
+          {[left, right].map((col, ci) => (
+            <Accordion key={ci} type="single" collapsible className="space-y-4 md:space-y-5">
+              {col.map((f, i) => (
+                <AccordionItem
+                  key={i}
+                  value={`f-${ci}-${i}`}
+                  className="rounded-xl data-[state=open]:rounded-2xl bg-white ring-1 ring-brand-navy/10 px-3 sm:px-4 border-0 transition-all"
+                >
+                  <AccordionTrigger
+                    className="text-left font-semibold text-brand-navy hover:no-underline py-5 pl-3 pr-2 text-[15px] sm:text-base gap-4 [&>svg:last-child]:hidden [&[data-state=open]_.faq-icon]:rotate-180"
+                  >
+                    <span className="flex-1">{f.q}</span>
+                    <span
+                      aria-hidden
+                      className="faq-icon shrink-0 inline-flex size-9 items-center justify-center rounded-lg bg-brand-blue/10 text-brand-blue transition-transform duration-300"
+                    >
+                      <ChevronDown className="size-4" strokeWidth={2.5} />
+                    </span>
+                  </AccordionTrigger>
+                  <AccordionContent className="text-brand-navy/70 pb-5 px-3 text-sm leading-relaxed">
+                    {f.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
           ))}
         </div>
       </div>
@@ -872,90 +1172,28 @@ function Estimate() {
   );
 }
 
-/* ============== 9. FAQ ============== */
-function FAQ() {
-  const items = [
-    { q: "What's included in a clean?", a: "Kitchen, bathrooms, dusting, vacuum, mop, and tidy of common areas." },
-    { q: "Are the cleaning supplies included?", a: "Yes — all eco-friendly products and equipment are included." },
-    { q: "How much does it cost to clean my home?", a: "Flat rates by bedroom/bathroom count. Recurring services include up to 30% off." },
-    { q: "What if I need to cancel my appointment?", a: "Cancel free up to 24 hours before your scheduled visit." },
-    { q: "What about my pets?", a: "We love them — all products are pet-safe and we'll follow any handling notes you share." },
-    { q: "Are you bonded and insured?", a: "Yes, fully bonded and insured for your peace of mind." },
-  ];
-  const left = items.slice(0, 3);
-  const right = items.slice(3);
-  return (
-    <section className="container-x mx-auto max-w-screen-2xl py-14 sm:py-16">
-      <MotionFadeIn>
-        <p className="text-center text-xs sm:text-sm font-medium tracking-[0.22em] uppercase text-brand-navy/60">
-          FAQ
-        </p>
-        <h2 className="mt-3 text-center font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-navy">
-          Frequently Asked Questions
-        </h2>
-      </MotionFadeIn>
-
-      <div className="mt-10 grid md:grid-cols-2 gap-4 md:gap-x-5 md:gap-y-4">
-        {[left, right].map((col, ci) => (
-          <Accordion key={ci} type="single" collapsible className="space-y-4 md:space-y-5">
-            {col.map((f, i) => (
-              <AccordionItem
-                key={i}
-                value={`f-${ci}-${i}`}
-                className="rounded-full data-[state=open]:rounded-3xl bg-white ring-1 ring-brand-navy/10 px-3 sm:px-4 border-0 transition-all"
-              >
-                <AccordionTrigger
-                  className="text-left font-semibold text-brand-navy hover:no-underline py-5 pl-3 pr-2 text-[15px] sm:text-base gap-4 [&>svg:last-child]:hidden [&[data-state=open]_.faq-icon]:rotate-45"
-                >
-                  <span className="flex-1">{f.q}</span>
-                  <span
-                    aria-hidden
-                    className="faq-icon shrink-0 inline-flex size-10 items-center justify-center rounded-full bg-brand-silver/40 text-brand-navy transition-transform duration-300"
-                  >
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                      <path d="M7 1v12M1 7h12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                    </svg>
-                  </span>
-                </AccordionTrigger>
-                <AccordionContent className="text-brand-navy/70 pb-5 px-3 text-sm leading-relaxed">
-                  {f.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/* ============== 10. BLOG TEASER ============== */
+/* ============== 11. BLOG TEASER — Editorial Cards ============== */
 function BlogTeaser() {
   const posts = [
-    { img: blog1, tag: "Organizing", title: "The Deep Cleaning and Organizing" },
-    { img: blog2, tag: "Cleaning", title: "Eco Friendly Products for Cleaning" },
-    { img: svcMove, tag: "Tips", title: "House Cleaning Services Before Moving In" },
+    { img: blog1, tag: "Windows", title: "How to Keep Your Windows Streak-Free Between Cleans" },
+    { img: blog2, tag: "Soft Washing", title: "Soft Washing vs. Pressure Washing: Which is Right?" },
+    { img: svcGutter, tag: "Maintenance", title: "Why Gutter Cleaning Prevents Costly Water Damage" },
   ];
+
   return (
-    <section className="container-x mx-auto max-w-screen-2xl py-14">
+    <section className="container-x mx-auto max-w-screen-2xl py-18 md:py-24">
       <MotionFadeIn>
-        <div className="flex items-center gap-3">
-          <p className="text-xs font-bold tracking-[0.28em] uppercase text-brand-navy/70">From our blog</p>
-          <svg width="28" height="14" viewBox="0 0 28 14" fill="none" aria-hidden className="text-brand-green">
-            <path d="M2 12 L10 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            <path d="M10 12 L18 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
-        </div>
-        <h2 className="mt-4 font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold leading-[1.05] text-brand-navy">
-          Cleaning Tips From Pros
+        <p className="text-xs font-bold tracking-[0.28em] uppercase text-brand-blue">From our blog</p>
+        <h2 className="mt-4 font-display text-4xl sm:text-5xl font-bold leading-[1.05] text-brand-navy">
+          Cleaning Tips From the Pros
         </h2>
       </MotionFadeIn>
 
-      <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+      <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
         {posts.map((p, i) => (
           <MotionFadeIn key={p.title} delay={i * 0.08}>
             <Link to="/cleaning-tips" className="group block">
-              <div className="overflow-hidden rounded-[1.75rem] aspect-[4/3]">
+              <div className="overflow-hidden rounded-2xl aspect-[16/9]">
                 <img
                   src={p.img}
                   alt={p.title}
@@ -965,28 +1203,74 @@ function BlogTeaser() {
                   height={640}
                 />
               </div>
-              <p className="mt-6 text-xs font-bold tracking-[0.22em] uppercase text-brand-green-deep">{p.tag}</p>
-              <h3 className="mt-3 font-display text-2xl lg:text-[26px] font-extrabold text-brand-navy leading-[1.2] group-hover:text-brand-green-deep transition-colors">
+              <p className="mt-6 text-xs font-bold tracking-[0.22em] uppercase text-brand-blue">{p.tag}</p>
+              <h3 className="mt-3 font-display text-2xl lg:text-[26px] font-bold text-brand-navy leading-[1.2] group-hover:text-brand-blue transition-colors">
                 {p.title}
               </h3>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                Read more <ArrowRight className="size-3.5" />
+              </span>
             </Link>
           </MotionFadeIn>
         ))}
       </div>
 
-      <div className="mt-8 flex justify-center">
+      <div className="mt-10 flex justify-center">
         <Link
           to="/cleaning-tips"
-          className="inline-flex items-center justify-center rounded-full bg-white text-brand-green-deep px-9 py-3.5 text-sm font-bold ring-1 ring-brand-green/30 hover:bg-brand-green-soft transition-colors"
+          className="inline-flex items-center justify-center rounded-full bg-white text-brand-blue px-9 py-3.5 text-sm font-bold ring-1 ring-brand-blue/30 hover:bg-brand-blue/5 transition-colors"
         >
-          More Tips
+          More Tips <ArrowRight className="size-4 ml-2" />
         </Link>
       </div>
     </section>
   );
 }
 
-/* ============== 11. CONTACT PANEL ============== */
+/* ============== 12. SERVICE AREAS ============== */
+function ServiceAreas() {
+  return (
+    <section className="bg-brand-navy text-white overflow-hidden">
+      <div className="container-x mx-auto max-w-screen-2xl py-18 md:py-24">
+        <div className="grid lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-16 items-center">
+          <MotionFadeIn>
+            <p className="text-xs font-bold tracking-[0.22em] uppercase text-brand-blue">Where We Work</p>
+            <h2 className="mt-3 font-display text-4xl sm:text-5xl font-bold leading-[1.05] text-white">
+              Proudly Serving<br />West Michigan
+            </h2>
+            <p className="mt-5 text-[15px] text-white/60 max-w-md leading-relaxed">
+              From Grand Rapids to Holland and everywhere in between — our team brings professional exterior cleaning to your door.
+            </p>
+            <Link
+              to="/contact"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand-blue text-white px-7 py-3.5 text-sm font-bold shadow-accent hover:opacity-90 transition"
+            >
+              Check Availability <ArrowRight className="size-4" />
+            </Link>
+          </MotionFadeIn>
+
+          <MotionFadeIn delay={0.1}>
+            <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
+              {AREAS.map((area, i) => (
+                <div
+                  key={area}
+                  className="group relative rounded-xl bg-white/[0.06] border border-white/8 px-4 py-4 text-center hover:bg-white/10 transition-colors"
+                >
+                  <span className="block text-[10px] font-bold text-white/25 mb-1 font-display">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <p className="text-sm font-semibold text-white/90 leading-tight">{area}</p>
+                </div>
+              ))}
+            </div>
+          </MotionFadeIn>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============== 13. CONTACT PANEL ============== */
 function ContactPanel() {
   const [active, setActive] = useState(0);
   const CITIES = [
@@ -995,14 +1279,15 @@ function ContactPanel() {
     { name: "Jenison", address: "Jenison, MI", map: "https://www.google.com/maps?q=Jenison,MI&z=12&output=embed" },
   ];
   const city = CITIES[active];
+
   return (
     <section className="container-x mx-auto max-w-screen-2xl py-14">
       <MotionFadeIn>
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-cream ring-1 ring-brand-navy/5">
+        <div className="relative overflow-hidden rounded-2xl bg-cream ring-1 ring-brand-navy/5">
           <div className="grid lg:grid-cols-2 gap-0 items-stretch">
             <div className="space-y-5 px-6 sm:px-8 lg:px-10 py-10 lg:py-12">
-              <p className="text-xs font-bold tracking-[0.22em] uppercase text-brand-green-deep">Contact</p>
-              <h2 className="font-display text-4xl sm:text-5xl font-extrabold leading-[1.05] text-brand-navy">
+              <p className="text-xs font-bold tracking-[0.22em] uppercase text-brand-blue">Contact</p>
+              <h2 className="font-display text-4xl sm:text-5xl font-bold leading-[1.05] text-brand-navy">
                 Our Experts are <br /> Available 24/7
               </h2>
 
@@ -1013,8 +1298,8 @@ function ContactPanel() {
                     onClick={() => setActive(i)}
                     className={`rounded-full px-5 py-2.5 text-xs font-bold transition ${
                       i === active
-                        ? "bg-brand-green-deep text-white"
-                        : "bg-white text-brand-navy ring-1 ring-brand-navy/10"
+                        ? "bg-brand-blue text-white"
+                        : "bg-white text-brand-navy ring-1 ring-brand-navy/10 hover:ring-brand-blue/30"
                     }`}
                   >
                     {c.name}
@@ -1024,29 +1309,29 @@ function ContactPanel() {
 
               <div className="space-y-4 text-[15px]">
                 <a href={BRAND.phoneHref} className="flex items-center gap-3 group">
-                  <PremiumIconTile Icon={Phone} className="size-10 rounded-2xl" iconClassName="size-4" sparkleClassName="hidden" />
-                  <span className="font-semibold text-brand-navy group-hover:text-brand-green-deep">{BRAND.phone}</span>
+                  <SimpleIcon Icon={Phone} />
+                  <span className="font-semibold text-brand-navy group-hover:text-brand-blue transition-colors">{BRAND.phone}</span>
                 </a>
                 <a href={`mailto:${BRAND.email}`} className="flex items-center gap-3 group">
-                  <PremiumIconTile Icon={Mail} className="size-10 rounded-2xl" iconClassName="size-4" sparkleClassName="hidden" />
-                  <span className="text-brand-navy group-hover:text-brand-green-deep">{BRAND.email}</span>
+                  <SimpleIcon Icon={Mail} />
+                  <span className="text-brand-navy group-hover:text-brand-blue transition-colors">{BRAND.email}</span>
                 </a>
                 <div className="flex items-center gap-3">
-                  <PremiumIconTile Icon={MapPin} className="size-10 rounded-2xl" iconClassName="size-4" sparkleClassName="hidden" />
+                  <SimpleIcon Icon={MapPin} />
                   <span className="text-brand-navy/80">{city.address}</span>
                 </div>
               </div>
 
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-brand-yellow text-white px-8 py-3.5 text-sm font-bold shadow-yellow"
+                className="inline-flex items-center gap-2 rounded-full bg-brand-navy text-white px-8 py-3.5 text-sm font-bold shadow-soft hover:bg-brand-blue transition-colors"
               >
                 Contact Us <ArrowRight className="size-4" />
               </Link>
             </div>
 
             <div className="relative overflow-hidden bg-white lg:min-h-full">
-              <div className="absolute top-4 left-4 z-10 rounded-2xl bg-white shadow-elevated px-4 py-3 max-w-[260px]">
+              <div className="absolute top-4 left-4 z-10 rounded-xl bg-white shadow-elevated px-4 py-3 max-w-[260px]">
                 <p className="text-sm font-bold text-brand-navy">{city.name}</p>
                 <p className="text-xs text-brand-navy/65 mt-0.5">{city.address}</p>
               </div>
@@ -1067,5 +1352,6 @@ function ContactPanel() {
 }
 
 // suppress unused warnings for any stray helpers
-void AREAS;
 void motion;
+void Building2;
+void Truck;

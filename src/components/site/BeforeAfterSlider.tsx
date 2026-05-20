@@ -36,7 +36,7 @@ export function BeforeAfterSlider({ before, after, alt, priority = false }: Prop
   return (
     <div
       ref={ref}
-      className="relative w-full aspect-[4/3] overflow-hidden rounded-3xl select-none touch-none shadow-card bg-muted cursor-ew-resize"
+      className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl select-none touch-none shadow-card bg-muted cursor-ew-resize"
       onPointerDown={(e) => {
         setDragging(true);
         updateFromClientX(e.clientX);

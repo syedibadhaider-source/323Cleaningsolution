@@ -20,62 +20,71 @@ export const Route = createFileRoute("/about")({
 });
 
 const VALUES = [
-  { icon: Heart, t: "Dependable Team", d: "Our Clany Eco team members are friendly and professional, and you can count on them to take good care of your space." },
-  { icon: Leaf, t: "Eco-Innovation", d: "We're at the forefront of eco-friendly cleaning, pioneering innovative practices that safeguard the environment." },
-  { icon: ShieldCheck, t: "Empowerment Ethos", d: "Our culture of empowerment and fairness ensures that every employee feels valued and appreciated as a person." },
-  { icon: Award, t: "Client Excellence", d: "We're in the business of wowing lives, providing top-tier healthy-focused cleaning solutions that offer our clients the care they deeply want most." },
+  { icon: Heart, t: "Respectful Crew", d: "Uniformed technicians, clear communication, and careful work around landscaping, trim, windows, and outdoor furniture." },
+  { icon: Leaf, t: "Surface-Safe Methods", d: "Soft-wash chemistry and controlled pressure matched to the material instead of a one-setting-fits-all approach." },
+  { icon: ShieldCheck, t: "Licensed & Insured", d: "Every project is backed by proper coverage, documented scope, and a satisfaction-first walkthrough." },
+  { icon: Award, t: "Clean Finish Standard", d: "We focus on the details homeowners notice: edges, frames, tracks, runoff areas, and post-job cleanup." },
 ];
 
 const STEPS = [
-  { t: "Affordable, Transparent Pricing", d: "You can trust us, where you'll find better value for the level of service we provide. At 323 Cleaning, we offer competitive rates with no hidden fees — ever. Plus, we stand behind our work with a satisfaction guarantee. If you aren't completely happy with the job, we'll make it right." },
-  { t: "Commitment to Quality", d: "We're dedicated to providing exceptional care every time. Our team holds a high standard of cleanliness, ensuring your home looks like the standard of all-star service. We're constantly striving to exceed your expectations using the best cleaning methods and eco-friendly products to ensure your home is left fresher than ever." },
-  { t: "Personalized Cleaning Service", d: "Your home is unique, and so are your cleaning needs. That's why we offer customized cleaning plans tailored to your specific preferences. We'll only provide the services you need, ensuring your home is cleaned to your satisfaction. If you have any questions or special requests, our team is always happy to answer and make sure you're comfortable with our work." },
-  { t: "Dependable, Professional Team", d: "Our team is the heart of 323 Cleaning, and we take great pride in their professionalism and reliability. Each team member is carefully vetted, trained, and equipped to handle any cleaning task — whether it's a one-time deep clean or a regular weekly service. Our trust improves the staff's commitment to providing top-notch service. With us, you're in the utmost care." },
+  { t: "Straightforward Estimates", d: "We price the actual scope: height, access, surface type, buildup level, and the services requested. No vague bundles or surprise add-ons." },
+  { t: "Prepared Before Arrival", d: "The crew shows up with the right detergents, hoses, ladders, and surface tools so the work can be completed efficiently and safely." },
+  { t: "Protection Comes First", d: "Plants are rinsed, delicate areas are checked, and pressure is adjusted before the first pass touches siding, glass, concrete, or roofing." },
+  { t: "Final Walkthrough", d: "We review the work, handle touchups, and leave the property neat so the only thing you notice is the finished clean." },
 ];
 
-const LOGOS = ["Eagle Elite", "Swift Line", "Fabrik", "Innovate Co", "Ramos Residence", "Megapolis"];
+const STANDARDS = ["Soft-Wash Siding", "Pure-Water Windows", "Gutter Flush", "Concrete Surface Cleaning", "Plant-Safe Rinsing", "Photo Documentation"];
 
 function AboutPage() {
   return (
     <>
-      {/* HERO — Who We Are */}
-      <section className="bg-cream pt-16 md:pt-24 pb-16">
-        <div className="container-x mx-auto max-w-screen-2xl text-center">
-          <MotionFadeIn>
-            <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] uppercase text-brand-green">
-              <span className="h-px w-8 bg-brand-green/40" /> About Us <span className="h-px w-8 bg-brand-green/40" />
-            </span>
-            <h1 className="mt-4 text-5xl md:text-6xl lg:text-7xl font-bold text-brand-navy font-display leading-[1.05]">
-              Who We Are
-            </h1>
-          </MotionFadeIn>
-          <MotionFadeIn delay={0.1}>
-            <div className="mt-12 mx-auto max-w-6xl rounded-[2.5rem] overflow-hidden shadow-elevated aspect-[21/9]">
-              <img src={teamImg} alt="The 323 Cleaning team at work" className="w-full h-full object-cover" />
-            </div>
-          </MotionFadeIn>
+      {/* HERO */}
+      <section className="bg-cream pt-24 pb-12 md:pt-32 md:pb-16">
+        <div className="container-x mx-auto max-w-screen-2xl">
+          <div className="grid lg:grid-cols-[1fr_0.92fr] gap-10 lg:gap-14 items-center">
+            <MotionFadeIn>
+              <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] uppercase text-brand-blue">
+                About Us
+              </span>
+              <h1 className="mt-4 text-4xl md:text-5xl lg:text-6xl font-bold text-brand-navy font-display leading-[1.05] max-w-3xl">
+                Local exterior cleaning with a sharper standard.
+              </h1>
+              <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-brand-navy/72">
+                323 Cleaning Solutions serves West Michigan homeowners who want their property handled carefully, priced clearly, and finished properly. We specialize in window cleaning, soft-washing, pressure washing, gutters, roof treatments, and exterior maintenance.
+              </p>
+              <div className="mt-7 grid max-w-xl grid-cols-3 gap-2 sm:gap-3">
+                {["Licensed", "Insured", "Local"].map((item) => (
+                  <div key={item} className="rounded-xl bg-white px-3 py-3 text-center shadow-soft ring-1 ring-brand-navy/10 sm:px-4">
+                    <p className="text-xs font-black uppercase tracking-[0.12em] text-brand-navy sm:text-sm">{item}</p>
+                  </div>
+                ))}
+              </div>
+            </MotionFadeIn>
+            <MotionFadeIn delay={0.1} className="hidden md:block">
+              <div className="overflow-hidden rounded-2xl shadow-elevated ring-1 ring-brand-navy/10 aspect-[16/11]">
+                <img src={teamImg} alt="The 323 Cleaning team at work" className="w-full h-full object-cover" />
+              </div>
+            </MotionFadeIn>
+          </div>
         </div>
       </section>
 
       {/* MISSION & VALUES */}
-      <section className="bg-cream pb-20 md:pb-24">
+      <section className="bg-cream pb-14 md:pb-24">
         <div className="container-x mx-auto max-w-screen-2xl">
           <MotionFadeIn>
             <h2 className="text-center text-3xl md:text-4xl lg:text-5xl font-bold text-brand-navy font-display">
-              Our Mission &amp; Values
+              What We Stand Behind
             </h2>
             <p className="mt-5 mx-auto max-w-2xl text-center text-muted-foreground leading-relaxed">
-              323 Cleaning's mission is to provide exceptional service that gives clients more free time
-              while fostering financial stability and a positive, empowering environment for our technicians.
-              We are committed to reducing our carbon footprint through advanced green technologies and
-              sustainable practices.
+              Clean results matter, but so does the way the job is handled. Our work is built around careful preparation, honest expectations, and a finish that looks good after the crew leaves.
             </p>
           </MotionFadeIn>
 
-          <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-4 lg:gap-5">
             {VALUES.map((v, i) => (
               <MotionFadeIn key={v.t} delay={i * 0.08}>
-                <div className="bg-brand-green-soft/70 rounded-3xl p-7 h-full ring-1 ring-brand-navy/5 hover:-translate-y-1 transition-transform">
+                <div className="h-full rounded-2xl bg-white p-5 shadow-card ring-1 ring-brand-navy/10 transition-transform hover:-translate-y-1 sm:p-6">
                   <div className="size-12 rounded-2xl bg-white text-brand-navy flex items-center justify-center shadow-soft">
                     <v.icon className="size-5" />
                   </div>
@@ -89,19 +98,19 @@ function AboutPage() {
       </section>
 
       {/* INTEGRITY TIMELINE */}
-      <section className="relative bg-background py-20 md:py-28 overflow-hidden">
+      <section className="relative overflow-hidden bg-background py-14 md:py-28">
         {/* decorative leaves */}
-        <Leaf className="absolute top-16 left-[12%] size-12 text-brand-green/20 -rotate-12" />
-        <Leaf className="absolute top-24 right-[14%] size-10 text-brand-green/20 rotate-45" />
+        <Leaf className="absolute left-[12%] top-16 hidden size-12 -rotate-12 text-brand-green/20 md:block" />
+        <Leaf className="absolute right-[14%] top-24 hidden size-10 rotate-45 text-brand-green/20 md:block" />
 
         <div className="container-x mx-auto max-w-screen-2xl">
           <MotionFadeIn>
             <div className="text-center">
-              <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] uppercase text-brand-green">
-                <span className="h-px w-8 bg-brand-green/40" /> Why Us <span className="h-px w-8 bg-brand-green/40" />
+              <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] uppercase text-brand-blue">
+                Why Homeowners Call Us Back
               </span>
               <h2 className="mt-4 text-3xl md:text-4xl lg:text-5xl font-bold text-brand-navy font-display max-w-3xl mx-auto leading-[1.1]">
-                Cleaning with Integrity and Respect
+                A simple process, handled carefully.
               </h2>
             </div>
           </MotionFadeIn>
@@ -110,71 +119,37 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* TEAM AT WORK — full-bleed image with floating CTA */}
-      <section className="relative">
-        <div className="relative aspect-[21/9] md:aspect-[21/8] w-full overflow-hidden">
+      {/* TEAM AT WORK */}
+      <section className="container-x mx-auto hidden max-w-screen-2xl py-16 md:block">
+        <div className="relative aspect-[16/8] md:aspect-[16/6] w-full overflow-hidden rounded-2xl shadow-elevated ring-1 ring-brand-navy/10">
           <img src={workImg} alt="323 Cleaning technicians at work" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/30 via-transparent to-transparent" />
-          {/* White U-shaped notch carved from the top with the CTA inside */}
-          <div className="absolute left-1/2 top-0 -translate-x-1/2 z-10">
-            <div className="relative bg-background px-10 pt-4 pb-6 rounded-b-[2.5rem]">
-              {/* left concave corner */}
-              <span
-                aria-hidden
-                className="absolute top-0 -left-6 w-6 h-6 bg-background"
-                style={{
-                  WebkitMaskImage:
-                    "radial-gradient(circle at 0 100%, transparent 24px, #000 25px)",
-                  maskImage:
-                    "radial-gradient(circle at 0 100%, transparent 24px, #000 25px)",
-                }}
-              />
-              {/* right concave corner */}
-              <span
-                aria-hidden
-                className="absolute top-0 -right-6 w-6 h-6 bg-background"
-                style={{
-                  WebkitMaskImage:
-                    "radial-gradient(circle at 100% 100%, transparent 24px, #000 25px)",
-                  maskImage:
-                    "radial-gradient(circle at 100% 100%, transparent 24px, #000 25px)",
-                }}
-              />
-              <Link
-                to="/contact"
-                className="relative inline-flex items-center gap-2 rounded-full bg-brand-yellow text-brand-yellow-foreground px-6 py-3 text-sm font-bold shadow-yellow hover:scale-105 transition-transform"
-              >
-                Contact us <ArrowRight className="size-4" />
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* TRUSTED BY */}
-      <section className="container-x mx-auto max-w-screen-2xl py-20 md:py-24">
+      {/* SERVICE STANDARDS */}
+      <section className="container-x mx-auto max-w-screen-2xl py-12 md:py-20">
         <div className="grid md:grid-cols-2 gap-10 items-end">
           <MotionFadeIn>
-            <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] uppercase text-brand-green">
-              Our Clients
+            <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] uppercase text-brand-blue">
+              How We Work
             </span>
             <h2 className="mt-3 text-3xl md:text-4xl lg:text-5xl font-bold text-brand-navy font-display leading-[1.1]">
-              Trusted by Thousand of <br className="hidden md:block" /> People &amp; Companies
+              Practical standards on every visit.
             </h2>
           </MotionFadeIn>
           <MotionFadeIn delay={0.1}>
             <p className="text-muted-foreground leading-relaxed">
-              Our dedicated crew is ever so ready to assist. We've been here to provide prompt and helpful
-              assistance with any questions or concerns you might have.
+              These are the details that keep an exterior cleaning job from feeling rushed: correct method, controlled pressure, protected landscaping, and documentation where it matters.
             </p>
           </MotionFadeIn>
         </div>
 
-        <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 items-center">
-          {LOGOS.map((l) => (
+        <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 items-center">
+          {STANDARDS.map((l) => (
             <div
               key={l}
-              className="h-16 rounded-xl border border-border/60 bg-card flex items-center justify-center text-brand-navy/60 font-semibold tracking-wide hover:text-brand-navy hover:border-brand-navy/30 transition-colors"
+              className="min-h-20 rounded-xl border border-border/60 bg-card flex items-center justify-center px-4 text-center text-sm text-brand-navy/70 font-semibold hover:text-brand-navy hover:border-brand-navy/30 transition-colors"
             >
               {l}
             </div>
@@ -183,40 +158,26 @@ function AboutPage() {
       </section>
 
       {/* WOW CTA BAND */}
-      <section className="container-x mx-auto max-w-screen-2xl pb-20">
-        <div className="rounded-[2rem] bg-brand-green-soft p-8 md:p-12 ring-1 ring-brand-navy/10 relative overflow-hidden">
+      <section className="container-x mx-auto max-w-screen-2xl pb-14 md:pb-20">
+        <div className="relative overflow-hidden rounded-2xl bg-brand-green-soft p-6 ring-1 ring-brand-navy/10 md:p-12">
           <Leaf className="absolute top-6 right-8 size-12 text-brand-green/30 rotate-12" />
           <div className="grid lg:grid-cols-2 gap-10 items-center relative">
             <div>
-              <h3 className="text-3xl md:text-4xl font-bold text-brand-navy font-display leading-[1.1]">
-                Our Goal is to Wow <br /> You With Every Clean
+              <h3 className="text-3xl font-bold leading-[1.1] text-brand-navy font-display md:text-4xl">
+                Ready for a careful exterior clean?
               </h3>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-brand-navy/70 md:text-base">
+                Tell us what needs attention and we will respond with a clear estimate, timing, and the best method for the surface.
+              </p>
               <Link
                 to="/contact"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-yellow text-brand-yellow-foreground px-6 py-3 text-sm font-bold shadow-yellow"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-navy text-white px-6 py-3 text-sm font-bold shadow-soft hover:bg-brand-blue transition-colors"
               >
                 Get a Free Quote <ArrowRight className="size-4" />
               </Link>
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-navy/70">
-                Subscribe to our newsletter
-              </p>
-              <form className="mt-3 flex gap-2" onSubmit={(e) => e.preventDefault()}>
-                <input
-                  type="email"
-                  placeholder="Enter your email address"
-                  className="flex-1 rounded-full bg-white px-5 py-3 text-sm text-brand-navy placeholder:text-brand-navy/40 border border-brand-navy/10 focus:outline-none focus:border-brand-navy/30"
-                />
-                <button
-                  type="submit"
-                  className="rounded-full bg-brand-navy text-white px-5 py-3 text-sm font-bold hover:bg-brand-green-deep transition-colors"
-                >
-                  Subscribe
-                </button>
-              </form>
-
-              <div className="mt-8 grid sm:grid-cols-2 gap-5 text-sm">
+              <div className="grid gap-5 text-sm sm:grid-cols-2">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-navy/60">Contact Info</p>
                   <p className="mt-2 flex items-start gap-2 text-brand-navy/80"><MapPin className="size-4 mt-0.5 text-brand-green" /> {BRAND.address}</p>
@@ -251,20 +212,20 @@ function IntegrityTimeline() {
   });
 
   return (
-    <div ref={ref} className="relative mt-20 max-w-5xl mx-auto">
+    <div ref={ref} className="relative mx-auto mt-10 max-w-5xl md:mt-20">
       {/* central vertical line — track */}
       <div
-        className="absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-[2px] bg-brand-navy/10 rounded-full"
+        className="absolute bottom-0 left-1/2 top-0 hidden w-[2px] -translate-x-1/2 rounded-full bg-brand-navy/10 md:block"
         aria-hidden
       />
       {/* central vertical line — progress fill */}
       <motion.div
         style={{ height: lineHeight }}
-        className="absolute left-1/2 top-0 -translate-x-1/2 w-[2px] bg-gradient-to-b from-brand-blue/70 via-brand-blue to-brand-blue rounded-full shadow-[0_0_12px_rgba(59,130,246,0.45)]"
+        className="absolute left-1/2 top-0 hidden w-[2px] -translate-x-1/2 rounded-full bg-gradient-to-b from-brand-blue/70 via-brand-blue to-brand-blue shadow-[0_0_12px_rgba(59,130,246,0.45)] md:block"
         aria-hidden
       />
 
-      <div className="flex flex-col gap-16 md:gap-24">
+      <div className="flex flex-col gap-4 md:gap-24">
         {STEPS.map((s, i) => {
           const left = i % 2 === 0;
           // Per-step active state — only the step in the viewport-center band is active.
@@ -287,7 +248,7 @@ function IntegrityTimeline() {
                   : "0 8px 24px -16px rgba(15,23,42,0.18)",
               }}
               transition={trans}
-              className="rounded-2xl p-7 border border-border/60"
+              className="rounded-2xl border border-border/60 p-5 md:p-7"
             >
               <motion.h3
                 initial={false}

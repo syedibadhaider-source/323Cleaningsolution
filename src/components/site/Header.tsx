@@ -3,6 +3,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { NAV, BRAND } from "@/lib/site/data";
 import { Menu, Phone, X, ChevronDown } from "lucide-react";
 import logo323 from "@/assets/logo-323.png";
+import logo323Hero from "@/assets/logo-323-hero.svg";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -45,37 +46,44 @@ export function Header() {
     };
   }, [openMenu]);
 
+  // Determine text/link color based on homepage + scroll state
+  const useWhiteText = isHome && !scrolled;
+  const navLinkColor = useWhiteText
+    ? "text-white/90 hover:text-white"
+    : "text-brand-navy/85 hover:text-brand-navy";
+  const navLinkActiveColor = useWhiteText ? "text-white" : "text-brand-navy";
+  const activeUnderlineColor = useWhiteText ? "decoration-white" : "decoration-brand-navy";
+  const logoSrc = useWhiteText ? logo323Hero : logo323;
+
   return (
     <header
-      className={`${
-        isHome ? "fixed top-0 left-0 right-0" : "sticky top-0"
-      } z-50 transition-shadow ${
-        isHome
-          ? ""
-          : `bg-white ${
-              scrolled
-                ? "shadow-[0_10px_30px_-18px_rgb(15_36_76_/_0.18)]"
-                : "shadow-[0_4px_18px_-12px_rgb(15_36_76_/_0.08)]"
-            }`
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-white/95 backdrop-blur-md shadow-[0_1px_0_rgba(15,36,76,0.06)]"
+          : isHome
+            ? "bg-transparent"
+            : "bg-white shadow-[0_1px_0_rgba(15,36,76,0.06)]"
       }`}
     >
-      <div
-        className={
-          isHome
-            ? "mx-auto w-full max-w-[80rem] px-4 sm:px-6"
-            : "container-x mx-auto max-w-[80rem] px-4 sm:px-8 lg:px-12"
-        }
-      >
-        <div
-          className={
-            isHome
-              ? "flex items-center justify-between gap-4 h-[86px] bg-white rounded-b-[36px] px-6 lg:px-8 shadow-[0_14px_38px_rgba(15,36,76,0.10)]"
-              : "flex items-center justify-between gap-4 h-20"
-          }
-        >
+      <div className="mx-auto max-w-[80rem] px-4 sm:px-6 lg:px-8">
+        <div className="flex h-[4.5rem] items-center justify-between gap-4 sm:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 shrink-0" aria-label={BRAND.name}>
-            <img src={logo323} alt={`${BRAND.name} logo`} className="h-11 w-auto" />
+          <Link
+            to="/"
+            className={`flex items-center gap-2 shrink-0 rounded-full px-3 py-2 transition-all duration-300 ${
+              useWhiteText
+                ? "bg-transparent"
+                : "bg-transparent"
+            }`}
+            aria-label={BRAND.name}
+          >
+            <img
+              src={logoSrc}
+              alt={`${BRAND.name} logo`}
+              className={`w-auto transition-all duration-300 ${
+                useWhiteText ? "h-11 sm:h-14 drop-shadow-[0_8px_18px_rgba(0,0,0,0.35)]" : "h-9 sm:h-11"
+              }`}
+            />
           </Link>
 
           <div className="hidden lg:flex items-center gap-7 ml-auto">
@@ -93,12 +101,12 @@ export function Header() {
                       key={item.label}
                       to={item.to}
                       className={`inline-flex items-center gap-1 px-2 py-2 text-[15px] font-semibold transition-colors ${
-                        active ? "text-brand-navy" : "text-brand-navy/85 hover:text-brand-navy"
+                        active ? navLinkActiveColor : navLinkColor
                       }`}
                     >
                       <span
                         className={
-                          active ? "underline underline-offset-8 decoration-2 decoration-brand-navy" : ""
+                          active ? `underline underline-offset-8 decoration-2 ${activeUnderlineColor}` : ""
                         }
                       >
                         {item.label}
@@ -119,12 +127,12 @@ export function Header() {
                       aria-expanded={isOpen}
                       onClick={() => setOpenMenu(isOpen ? null : item.label)}
                       className={`inline-flex items-center gap-1 px-2 py-2 text-[15px] font-semibold transition-colors ${
-                        active ? "text-brand-navy" : "text-brand-navy/85 hover:text-brand-navy"
+                        active ? navLinkActiveColor : navLinkColor
                       }`}
                     >
                       <span
                         className={
-                          active ? "underline underline-offset-8 decoration-2 decoration-brand-navy" : ""
+                          active ? `underline underline-offset-8 decoration-2 ${activeUnderlineColor}` : ""
                         }
                       >
                         {item.label}
@@ -174,64 +182,57 @@ export function Header() {
               })}
             </nav>
 
-            {/* Right cluster */}
+            {/* Right cluster — single CTA + phone */}
             <div className="flex items-center gap-5 shrink-0">
               <a
-                href="/#cleaning-assistant"
-                className="inline-flex items-center justify-center rounded-full bg-brand-mint text-brand-navy px-5 py-3 text-sm font-bold ring-1 ring-brand-blue/10 hover:bg-white transition-colors whitespace-nowrap"
-              >
-                Get Quote
-              </a>
-              <a
                 href={BRAND.phoneHref}
-                className="hidden xl:inline-flex items-center gap-2 text-[15px] font-semibold text-brand-navy hover:opacity-80 whitespace-nowrap"
+                className={`hidden xl:inline-flex items-center gap-2 text-[15px] font-semibold whitespace-nowrap transition-colors ${
+                  useWhiteText ? "text-white/90 hover:text-white" : "text-brand-navy hover:opacity-80"
+                }`}
               >
-                <span className="flex size-9 items-center justify-center rounded-2xl bg-[linear-gradient(145deg,#f8fbff,#e7f0ff)] text-brand-blue ring-1 ring-brand-blue/15 shadow-[0_14px_26px_-18px_rgba(15,36,76,0.45)]">
-                  <Phone className="size-4" />
-                </span>
+                <Phone className="size-4" />
                 {BRAND.phone}
               </a>
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center rounded-full bg-brand-navy text-white px-7 py-3 text-sm font-bold shadow-soft hover:bg-brand-green-deep transition-colors whitespace-nowrap"
+                className={`inline-flex items-center justify-center rounded-full px-7 py-3 text-sm font-bold shadow-soft transition-colors whitespace-nowrap ${
+                  useWhiteText
+                    ? "bg-white text-brand-navy hover:bg-brand-mint"
+                    : "bg-brand-navy text-white hover:bg-brand-blue"
+                }`}
               >
-                Book a Cleaning
+                Get Free Quote
               </Link>
             </div>
           </div>
 
-          {/* Tablet CTA */}
-          <div className="hidden md:flex lg:hidden items-center gap-4 shrink-0">
+          {/* Mobile / Tablet toggle */}
+          <div className="flex lg:hidden items-center gap-3">
             <a
               href={BRAND.phoneHref}
-              className="hidden xl:inline-flex items-center gap-2 text-[15px] font-semibold text-brand-navy hover:opacity-80 whitespace-nowrap"
+              className={`inline-flex items-center justify-center size-10 rounded-full transition-colors ${
+                useWhiteText ? "bg-white/15 text-white" : "bg-secondary text-brand-navy"
+              }`}
+              aria-label="Call us"
             >
-              <span className="flex size-9 items-center justify-center rounded-2xl bg-[linear-gradient(145deg,#f8fbff,#e7f0ff)] text-brand-blue ring-1 ring-brand-blue/15 shadow-[0_14px_26px_-18px_rgba(15,36,76,0.45)]">
-                <Phone className="size-4" />
-              </span>
-              {BRAND.phone}
+              <Phone className="size-4" />
             </a>
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center rounded-full bg-brand-navy text-white px-8 py-4 text-sm font-bold shadow-soft hover:bg-brand-green-deep transition-colors whitespace-nowrap"
+            <button
+              aria-label="Toggle menu"
+              className={`inline-flex items-center justify-center size-10 rounded-full transition-colors ${
+                useWhiteText ? "bg-white/15 text-white" : "bg-secondary text-brand-navy"
+              }`}
+              onClick={() => setOpen((v) => !v)}
             >
-              Book a Cleaning
-            </Link>
+              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            </button>
           </div>
-
-          <button
-            aria-label="Toggle menu"
-            className="lg:hidden inline-flex items-center justify-center p-2 rounded-full bg-secondary text-brand-navy"
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
         </div>
       </div>
 
       {open && (
         <div className="lg:hidden container-x mx-auto max-w-screen-2xl px-4 pb-3">
-          <div className="rounded-3xl bg-white shadow-elevated p-4 flex flex-col gap-1">
+          <div className="rounded-2xl bg-white shadow-elevated p-3 flex flex-col gap-1 max-h-[calc(100svh-5rem)] overflow-y-auto">
             {NAV.map((item) => {
               const hasDropdown = !!item.children?.length;
               const expanded = mobileExpanded === item.label;
@@ -240,7 +241,7 @@ export function Header() {
                   <Link
                     key={item.label}
                     to={item.to}
-                    className="px-4 py-3 rounded-2xl text-sm font-semibold text-brand-navy hover:bg-secondary"
+                    className="px-4 py-3 rounded-xl text-sm font-semibold text-brand-navy hover:bg-secondary"
                   >
                     {item.label}
                   </Link>
@@ -252,7 +253,7 @@ export function Header() {
                     type="button"
                     aria-expanded={expanded}
                     onClick={() => setMobileExpanded(expanded ? null : item.label)}
-                    className="w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold text-brand-navy hover:bg-secondary"
+                    className="w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-brand-navy hover:bg-secondary"
                   >
                     {item.label}
                     <ChevronDown
@@ -277,21 +278,15 @@ export function Header() {
             })}
             <a
               href={BRAND.phoneHref}
-              className="px-4 py-3 rounded-2xl text-sm font-semibold flex items-center gap-2 text-brand-navy"
+              className="px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 text-brand-navy"
             >
               <Phone className="size-4" /> {BRAND.phone}
-            </a>
-            <a
-              href="/#cleaning-assistant"
-              className="mt-2 inline-flex items-center justify-center rounded-full bg-brand-mint text-brand-navy px-5 py-3 text-sm font-bold ring-1 ring-brand-blue/10"
-            >
-              Cleaning Assistant
             </a>
             <Link
               to="/contact"
               className="mt-2 inline-flex items-center justify-center rounded-full bg-brand-navy text-white px-5 py-3 text-sm font-bold shadow-soft"
             >
-              Book a Cleaning
+              Get Free Quote
             </Link>
           </div>
         </div>

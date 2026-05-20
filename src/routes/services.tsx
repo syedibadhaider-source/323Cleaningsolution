@@ -46,7 +46,7 @@ export const Route = createFileRoute("/services")({
 function ServicesPage() {
   return (
     <>
-      <section className="container-x mx-auto max-w-screen-2xl pt-16 md:pt-24 pb-12">
+      <section className="container-x mx-auto max-w-screen-2xl pt-24 md:pt-28 pb-12">
         <SectionHeading
           eyebrow="Services"
           title={<>A Full Menu of <span className="text-brand-navy/60">Cleaning Services</span></>}
@@ -59,8 +59,8 @@ function ServicesPage() {
           const reverse = i % 2 === 1;
           return (
             <MotionFadeIn key={s.slug}>
-              <article className={`grid md:grid-cols-2 gap-6 lg:gap-10 items-center bg-card rounded-3xl shadow-card border border-border/60 p-5 md:p-8 ${reverse ? "md:[&>*:first-child]:order-2" : ""}`}>
-                <div className="rounded-2xl overflow-hidden aspect-[4/3]">
+              <article className={`grid md:grid-cols-[0.88fr_1.12fr] gap-6 lg:gap-10 items-center bg-card rounded-2xl shadow-card border border-border/60 p-4 md:p-6 lg:p-7 ${reverse ? "md:[&>*:first-child]:order-2 md:grid-cols-[1.12fr_0.88fr]" : ""}`}>
+                <div className="rounded-xl overflow-hidden aspect-[16/10] md:aspect-[4/3]">
                   <img
                     src={IMAGES[s.slug]}
                     alt={s.title}
@@ -68,12 +68,12 @@ function ServicesPage() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div>
+                <div className="py-2">
                   <div className="size-12 rounded-2xl bg-gradient-to-br from-white to-brand-silver text-brand-navy ring-1 ring-brand-navy/10 shadow-soft flex items-center justify-center">
                     <s.icon className="size-5" />
                   </div>
                   <h2 className="mt-4 text-2xl md:text-3xl font-bold text-brand-navy">{s.title}</h2>
-                  <p className="mt-3 text-muted-foreground leading-relaxed">{s.short}</p>
+                  <p className="mt-3 text-[15px] text-muted-foreground leading-relaxed max-w-2xl">{s.short}</p>
                   <ul className="mt-5 grid sm:grid-cols-2 gap-2">
                     {INCLUDES[s.slug].map((t) => (
                       <li key={t} className="flex items-start gap-2 text-sm text-brand-navy/85">

@@ -27,21 +27,21 @@ export const Route = createFileRoute("/reviews")({
 });
 
 const PLATFORMS = [
-  { name: "Google", count: 480, logo: logoGoogle },
-  { name: "Yelp", count: 520, logo: logoYelp },
-  { name: "Nextdoor", count: 300, logo: logoNextdoor },
+  { name: "Google", label: "verified feedback", logo: logoGoogle },
+  { name: "Yelp", label: "local service notes", logo: logoYelp },
+  { name: "Nextdoor", label: "neighborhood referrals", logo: logoNextdoor },
 ];
 
 const REVIEWS = [
-  { name: "Erica Clark", city: "Grand Rapids, MI", photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=facearea&facepad=2&w=160&h=160&q=80", quote: "Amazing and highly efficient — met all my expectations and more. They were on time and left my home in pristine condition. Thank you 323!" },
-  { name: "Selena Gomez", city: "Holland, MI", photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=facearea&facepad=2&w=160&h=160&q=80", quote: "323 Cleaning Solutions provided an exceptional cleaning experience that truly exceeded my expectations. Their team was punctual, polite, and professional." },
-  { name: "Carlos Moya", city: "Zeeland, MI", photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=facearea&facepad=2&w=160&h=160&q=80", quote: "Reliable and efficient. Highly efficient, met all my expectations, and more. My duplex was spotless when they left. Thank you 323." },
-  { name: "Jonas Henrik", city: "Rockford, MI", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=facearea&facepad=2&w=160&h=160&q=80", quote: "323 has been cleaning our house for several years. Aline is our dedicated technician and we always enjoy seeing her come through the door." },
-  { name: "July Sanch", city: "Hudsonville, MI", photo: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=facearea&facepad=2&w=160&h=160&q=80", quote: "Just had a deep clean today. Giovanna was very pleasant and thorough. My place is gleaming and I look forward to having her back." },
-  { name: "Enzo Clari", city: "Ada, MI", photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=facearea&facepad=2&w=160&h=160&q=80", quote: "My technician was very thorough. The house looks amazing! Worth every dollar — I will be calling them again next month." },
-  { name: "Federika Lopes", city: "Jenison, MI", photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=facearea&facepad=2&w=160&h=160&q=80", quote: "I am a big cleanfreak and I am absolutely satisfied with the cleaning. Luci was really great with everything!" },
-  { name: "Kate Walls", city: "Grand Rapids, MI", photo: "https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=facearea&facepad=2&w=160&h=160&q=80", quote: "Our technician did an amazing job — the house is sparkling! Would definitely use again. They were thorough and I am so grateful for their service." },
-  { name: "Kely Rose", city: "Holland, MI", photo: "https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?auto=format&fit=facearea&facepad=2&w=160&h=160&q=80", quote: "I will definitely have these cleaners back for a regular cleaning job at least every month. I highly recommend 323 Cleaning Solutions for your home." },
+  { name: "Erica C.", city: "Grand Rapids, MI", photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=facearea&facepad=2&w=160&h=160&q=80", quote: "The siding and windows looked noticeably better the same day. Crew was careful around the garden beds and cleaned up before leaving." },
+  { name: "Megan R.", city: "Holland, MI", photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=facearea&facepad=2&w=160&h=160&q=80", quote: "Clear quote, easy scheduling, and no pressure damage. The soft-wash made the north side of our house look new again." },
+  { name: "Carlos M.", city: "Zeeland, MI", photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=facearea&facepad=2&w=160&h=160&q=80", quote: "Driveway and front walk came out great. They explained what stains might remain before starting, which I appreciated." },
+  { name: "Jon H.", city: "Rockford, MI", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=facearea&facepad=2&w=160&h=160&q=80", quote: "On time, professional, and careful with the hose runs around the landscaping. I would use them again." },
+  { name: "Julie S.", city: "Hudsonville, MI", photo: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=facearea&facepad=2&w=160&h=160&q=80", quote: "They cleaned the gutters and sent photos afterward. Simple process and the price matched the quote." },
+  { name: "Evan C.", city: "Ada, MI", photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=facearea&facepad=2&w=160&h=160&q=80", quote: "The windows are finally clear again. They handled the screens and tracks without me needing to ask." },
+  { name: "Frances L.", city: "Jenison, MI", photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=facearea&facepad=2&w=160&h=160&q=80", quote: "Good communication from estimate through service day. The team was respectful of the property and the result was exactly what we wanted." },
+  { name: "Kate W.", city: "Grand Rapids, MI", photo: "https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=facearea&facepad=2&w=160&h=160&q=80", quote: "Our patio had years of buildup and now it is ready for summer. No mess left behind." },
+  { name: "Kelly R.", city: "Holland, MI", photo: "https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?auto=format&fit=facearea&facepad=2&w=160&h=160&q=80", quote: "Reliable, fair, and thorough. We already booked spring maintenance for next year." },
 ];
 
 const BA = [
@@ -81,7 +81,7 @@ function ReviewsPage() {
         <MotionFadeIn>
           <p className="text-[11px] font-bold tracking-[0.28em] uppercase text-brand-navy/60">Customer Reviews</p>
           <h1 className="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight text-brand-navy">
-            Your Reviews Are <br /> Important to Us
+            What Customers Notice After the Job
           </h1>
           <svg viewBox="0 0 80 60" className="mx-auto mt-8 size-16 text-brand-green" aria-hidden>
             <path d="M40 10 Q55 18 50 32 Q42 28 40 10 Z" fill="currentColor" />
@@ -96,12 +96,12 @@ function ReviewsPage() {
           <MotionFadeIn>
             <p className="text-[11px] font-bold tracking-[0.28em] uppercase text-brand-navy/60">Reviews</p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.08] tracking-tight text-brand-navy">
-              Explore Our Reviews <br /> and Learn From <br /> The Insights
+              Clear feedback from local homeowners.
             </h2>
           </MotionFadeIn>
           <MotionFadeIn delay={0.1}>
             <p className="text-[15px] leading-relaxed text-brand-navy/70">
-              Take a moment to explore our reviews. If you've recently experienced our cleaning service across West Michigan, we'd greatly appreciate your feedback. Please consider leaving a review — your opinion helps others make informed decisions when choosing a cleaning service.
+              Customers usually mention the same things: clear communication, careful prep, no property mess, and visible results on siding, glass, concrete, and gutters.
             </p>
           </MotionFadeIn>
         </div>
@@ -115,8 +115,8 @@ function ReviewsPage() {
                   <img src={p.logo} alt={`${p.name} logo`} className="w-full h-full object-contain" />
                 </span>
                 <div>
-                  <p className="font-display text-xl font-extrabold text-brand-navy leading-none">{p.count}</p>
-                  <p className="mt-1 text-xs text-brand-navy/60">{p.name} reviews</p>
+                  <p className="font-display text-lg font-extrabold text-brand-navy leading-none">{p.name}</p>
+                  <p className="mt-1 text-xs text-brand-navy/60">{p.label}</p>
                 </div>
               </div>
             ))}
@@ -126,18 +126,18 @@ function ReviewsPage() {
 
       {/* Testimonials grid */}
       <section className="px-3 sm:px-5">
-        <div className="rounded-[2.5rem] bg-brand-green-soft/50 px-5 sm:px-10 lg:px-14 pt-16 pb-20">
+        <div className="rounded-2xl bg-brand-green-soft/50 px-5 sm:px-10 lg:px-14 pt-16 pb-20">
           <MotionFadeIn>
             <p className="text-center text-[11px] font-bold tracking-[0.28em] uppercase text-brand-navy/60">Testimonials</p>
             <h2 className="mt-4 text-center font-display text-4xl sm:text-5xl font-extrabold leading-[1.05] tracking-tight text-brand-navy">
-              Empowering Thousands of <br /> West Michigan Homes
+              Homeowners call out the details.
             </h2>
           </MotionFadeIn>
 
           <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
             {REVIEWS.map((r, i) => (
               <MotionFadeIn key={r.name} delay={(i % 3) * 0.05}>
-                <article className="h-full rounded-[1.75rem] bg-white p-7 shadow-card flex flex-col">
+                <article className="h-full rounded-2xl bg-white p-6 shadow-card flex flex-col">
                   <Stars />
                   <p className="mt-5 text-[14px] leading-relaxed text-brand-navy/80 flex-1">
                     "{r.quote}"
@@ -171,8 +171,8 @@ function ReviewsPage() {
         <div className="mt-14 space-y-14 max-w-5xl mx-auto">
           {BA.map((b, i) => (
             <MotionFadeIn key={b.title} delay={i * 0.08}>
-              <div className="grid lg:grid-cols-[1.4fr_1fr] gap-8 lg:gap-12 items-center">
-                <div className="rounded-[1.75rem] bg-white p-2.5 shadow-elevated ring-1 ring-brand-navy/5">
+              <div className="grid lg:grid-cols-[1.2fr_1fr] gap-8 lg:gap-12 items-center">
+                <div className="rounded-2xl bg-white p-2.5 shadow-elevated ring-1 ring-brand-navy/5">
                   <BeforeAfterSlider before={b.before} after={b.after} alt={`${b.title} — before and after`} />
                 </div>
                 <div>
@@ -197,13 +197,13 @@ function ReviewsPage() {
       {/* CTA */}
       <section className="container-x mx-auto max-w-screen-2xl pb-24">
         <MotionFadeIn>
-          <div className="rounded-[2.5rem] bg-cream ring-1 ring-brand-navy/5 px-6 sm:px-10 lg:px-14 py-12 lg:py-14 text-center">
+          <div className="rounded-2xl bg-cream ring-1 ring-brand-navy/5 px-6 sm:px-10 lg:px-14 py-12 lg:py-14 text-center">
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold leading-tight text-brand-navy">
               Ready to join our happy <br /> West Michigan customers?
             </h2>
             <Link
               to="/contact"
-              className="mt-7 inline-flex items-center gap-2 rounded-full bg-brand-yellow text-white px-8 py-3.5 text-sm font-bold shadow-yellow"
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-brand-navy text-white px-8 py-3.5 text-sm font-bold shadow-soft hover:bg-brand-blue transition-colors"
             >
               Get a Free Quote <ArrowRight className="size-4" />
             </Link>

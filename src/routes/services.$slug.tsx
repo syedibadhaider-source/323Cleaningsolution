@@ -59,7 +59,7 @@ function ServiceDetailPage() {
   return (
     <>
       {/* Hero */}
-      <section className="container-x mx-auto max-w-screen-2xl pt-12 md:pt-16">
+      <section className="container-x mx-auto max-w-screen-2xl pt-24 md:pt-28">
         <nav className="flex items-center gap-1.5 text-xs text-brand-navy/60 mb-6">
           <Link to="/" className="hover:text-brand-navy">Home</Link>
           <ChevronRight className="size-3" />
@@ -67,7 +67,7 @@ function ServiceDetailPage() {
           <ChevronRight className="size-3" />
           <span className="text-brand-navy/80">{detail.title}</span>
         </nav>
-        <div className="grid lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-12 items-center">
+        <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-8 lg:gap-12 items-center">
           <MotionFadeIn>
             <p className="text-xs font-bold tracking-[0.22em] uppercase text-brand-navy/60">Service</p>
             <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-navy leading-[1.05]">
@@ -91,7 +91,7 @@ function ServiceDetailPage() {
             </div>
           </MotionFadeIn>
           <MotionFadeIn delay={0.1}>
-            <div className="rounded-3xl overflow-hidden aspect-[4/3] shadow-elevated ring-1 ring-brand-navy/10">
+            <div className="rounded-2xl overflow-hidden aspect-[16/10] lg:aspect-[4/3] shadow-elevated ring-1 ring-brand-navy/10">
               <img src={img} alt={detail.title} className="w-full h-full object-cover" loading="eager" />
             </div>
           </MotionFadeIn>
@@ -112,7 +112,7 @@ function ServiceDetailPage() {
           <MotionFadeIn delay={0.1}>
             <ul className="grid sm:grid-cols-2 gap-3">
               {detail.includes.map((item) => (
-                <li key={item} className="flex items-start gap-3 bg-white rounded-2xl p-4 ring-1 ring-brand-navy/10 shadow-card">
+                <li key={item} className="flex items-start gap-3 bg-white rounded-xl p-4 ring-1 ring-brand-navy/10 shadow-card">
                   <CheckCircle2 className="size-5 text-brand-navy shrink-0 mt-0.5" />
                   <span className="text-sm font-medium text-brand-navy/85">{item}</span>
                 </li>
@@ -161,7 +161,7 @@ function ServiceDetailPage() {
         <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {detail.process.map((p, i) => (
             <MotionFadeIn key={p.step} delay={i * 0.06}>
-              <div className="h-full rounded-2xl bg-white p-6 ring-1 ring-brand-navy/10 shadow-card">
+              <div className="h-full rounded-xl bg-white p-6 ring-1 ring-brand-navy/10 shadow-card">
                 <span className="inline-flex size-10 items-center justify-center rounded-full bg-brand-navy text-white font-bold text-sm">
                   {p.step}
                 </span>

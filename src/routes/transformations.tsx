@@ -48,7 +48,7 @@ export const Route = createFileRoute("/transformations")({
 function TransformationsPage() {
   return (
     <>
-      <section className="container-x mx-auto max-w-screen-2xl pt-16 md:pt-24 pb-12">
+      <section className="container-x mx-auto max-w-screen-2xl pt-24 md:pt-28 pb-12">
         <SectionHeading
           eyebrow="Transformations"
           title={<>Real Results, <span className="text-brand-navy/60">Real Homes</span></>}
@@ -56,10 +56,10 @@ function TransformationsPage() {
         />
       </section>
 
-      <section className="container-x mx-auto max-w-screen-2xl pb-20 grid md:grid-cols-2 gap-8">
+      <section className="container-x mx-auto max-w-screen-2xl pb-20 grid md:grid-cols-2 gap-6">
         {TRANSFORMATIONS.map((it, i) => (
           <MotionFadeIn key={it.slug} delay={i * 0.06}>
-            <article className="rounded-3xl bg-white ring-1 ring-brand-navy/10 shadow-card p-4 md:p-5 flex flex-col h-full">
+            <article className="rounded-2xl bg-white ring-1 ring-brand-navy/10 shadow-card p-4 md:p-5 flex flex-col h-full">
               <BeforeAfterSlider
                 before={IMG[it.before] ?? baHB}
                 after={IMG[it.after] ?? baHA}
@@ -74,8 +74,8 @@ function TransformationsPage() {
                     <MapPin className="size-3" /> {it.location}
                   </span>
                 </div>
-                <h3 className="mt-3 font-display text-xl font-extrabold text-brand-navy">{it.label}</h3>
-                <p className="mt-2 text-sm text-brand-navy/70 leading-relaxed">{it.caption}</p>
+                <h3 className="mt-3 font-display text-2xl font-extrabold text-brand-navy">{it.label}</h3>
+                <p className="mt-2 text-[15px] text-brand-navy/70 leading-relaxed">{it.caption}</p>
               </div>
             </article>
           </MotionFadeIn>
@@ -88,7 +88,7 @@ function TransformationsPage() {
           <MotionFadeIn className="mt-12">
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {GALLERY.map((src, i) => (
-                <div key={i} className="rounded-3xl overflow-hidden aspect-[4/3] shadow-card group">
+                <div key={i} className="rounded-xl overflow-hidden aspect-[16/10] shadow-card group">
                   <img src={src} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 </div>
               ))}

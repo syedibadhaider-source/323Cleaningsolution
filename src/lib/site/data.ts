@@ -45,17 +45,8 @@ export const NAV: NavItem[] = [
     ],
   },
   { to: "/pricing", label: "Pricing" },
-  {
-    to: "/about",
-    label: "About us",
-    children: [
-      { to: "/about", label: "Who We Are" },
-      { to: "/faq", label: "FAQs" },
-      { to: "/cleaning-process", label: "Cleaning Process" },
-      { to: "/reviews", label: "Reviews" },
-    ],
-  },
-  { to: "/cleaning-tips", label: "Cleaning tips" },
+  { to: "/about", label: "About Us" },
+  { to: "/cleaning-tips", label: "Cleaning Tips" },
   { to: "/contact", label: "Contact" },
 ];
 

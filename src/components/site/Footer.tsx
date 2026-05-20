@@ -8,57 +8,31 @@ export function Footer() {
     <footer className="relative mt-14">
       {/* Footer body */}
       <div className="px-3 sm:px-5 pb-5">
-        <div className="relative rounded-[2.5rem] bg-gradient-to-br from-[oklch(0.985_0.006_250)] via-[oklch(0.975_0.012_250)] to-[oklch(0.955_0.022_250)] pt-28 pb-8 px-6 sm:px-8 lg:px-10 ring-1 ring-brand-navy/5">
-          {/* Newsletter — true U-notch carved into the panel's top edge */}
-          <div className="absolute left-1/2 top-0 -translate-x-1/2 z-10 w-[min(72rem,calc(100%-3rem))]">
-            <div className="relative bg-white rounded-b-[2.25rem] px-4 sm:px-8 py-5 shadow-[0_18px_40px_-20px_rgb(15_36_76_/_0.18)]">
-              {/* Concave fillets — extend panel surface OVER the notch's top corners, curving down into the notch sides */}
-              <span
-                aria-hidden
-                className="hidden sm:block absolute top-0 left-0 w-6 h-6 bg-[oklch(0.985_0.006_250)]"
-                style={{
-                  WebkitMaskImage:
-                    "radial-gradient(circle at 0 100%, transparent 24px, #000 25px)",
-                  maskImage:
-                    "radial-gradient(circle at 0 100%, transparent 24px, #000 25px)",
-                }}
-              />
-              <span
-                aria-hidden
-                className="hidden sm:block absolute top-0 right-0 w-6 h-6 bg-[oklch(0.985_0.006_250)]"
-                style={{
-                  WebkitMaskImage:
-                    "radial-gradient(circle at 100% 100%, transparent 24px, #000 25px)",
-                  maskImage:
-                    "radial-gradient(circle at 100% 100%, transparent 24px, #000 25px)",
-                }}
-              />
-              <form
-                onSubmit={(e) => e.preventDefault()}
-                className="flex flex-col sm:flex-row items-center gap-3 sm:gap-5"
-              >
-                <p className="text-sm sm:text-base font-semibold text-brand-navy whitespace-nowrap">
-                  Subscribe to Our Newsletter
-                </p>
-                <input
-                  type="email"
-                  required
-                  placeholder="Enter your email address"
-                  className="flex-1 w-full rounded-full bg-white px-6 py-3.5 text-sm text-brand-navy placeholder:text-brand-navy/40 outline-none focus:ring-2 focus:ring-brand-green"
-                />
-                <button
-                  type="submit"
-                  className="rounded-full bg-brand-navy text-white font-semibold px-8 py-3.5 shadow-soft hover:opacity-90 transition whitespace-nowrap"
-                >
-                  Subscribe
-                </button>
-              </form>
-            </div>
-          </div>
+        <div className="relative rounded-[2.5rem] bg-gradient-to-br from-[oklch(0.985_0.006_250)] via-[oklch(0.975_0.012_250)] to-[oklch(0.955_0.022_250)] pt-10 pb-8 px-6 sm:px-8 lg:px-10 ring-1 ring-brand-navy/5">
 
-          {/* Decorative bubbles (logo motif) */}
-          <div aria-hidden className="pointer-events-none absolute top-40 right-10 size-40 rounded-full bg-gradient-to-br from-white/60 to-white/0 blur-2xl" />
-          <div aria-hidden className="pointer-events-none absolute bottom-20 left-0 size-48 rounded-full bg-gradient-to-tr from-brand-navy/5 to-transparent blur-3xl overflow-hidden" />
+          {/* Inline Newsletter Row */}
+          <div className="mb-10 flex flex-col sm:flex-row items-center gap-4 sm:gap-5 border-b border-brand-navy/8 pb-8">
+            <p className="text-sm sm:text-base font-semibold text-brand-navy whitespace-nowrap">
+              Subscribe to Our Newsletter
+            </p>
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              className="flex flex-1 w-full sm:w-auto items-center gap-3"
+            >
+              <input
+                type="email"
+                required
+                placeholder="Enter your email address"
+                className="flex-1 w-full rounded-xl bg-white px-5 py-3 text-sm text-brand-navy placeholder:text-brand-navy/40 outline-none ring-1 ring-brand-navy/10 focus:ring-2 focus:ring-brand-blue"
+              />
+              <button
+                type="submit"
+                className="rounded-xl bg-brand-navy text-white font-semibold px-6 py-3 shadow-soft hover:opacity-90 transition whitespace-nowrap"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
 
           <div className="grid gap-8 lg:grid-cols-12">
             {/* Left: brand */}
@@ -66,8 +40,8 @@ export function Footer() {
               <div className="inline-flex items-center gap-2">
                 <img src={logo323} alt={BRAND.name} className="h-10 w-auto" />
               </div>
-              <h3 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-[1.05] text-brand-navy">
-                Trusted Housekeepers <br /> Ready to Clean.
+              <h3 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.05] text-brand-navy">
+                Exterior Wash <br />Done Right.
               </h3>
               <p className="text-brand-navy/65 max-w-md text-[15px] leading-relaxed">
                 Premium exterior cleaning for homes and businesses across West Michigan. Licensed, insured, and fully guaranteed.
@@ -90,9 +64,9 @@ export function Footer() {
 
                 <Link
                   to="/contact"
-                  className="inline-flex items-center justify-center rounded-full bg-brand-navy text-white font-semibold px-9 py-4 shadow-soft hover:opacity-90 transition"
+                  className="inline-flex items-center justify-center rounded-full bg-brand-navy text-white font-semibold px-9 py-4 shadow-soft hover:opacity-90 transition cursor-pointer"
                 >
-                  Book a Cleaning
+                  Request a Quote
                 </Link>
             </div>
 
@@ -136,25 +110,24 @@ export function Footer() {
 
             {/* Right: promo card */}
             <div className="lg:col-span-3">
-              <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-navy via-brand-navy to-brand-green-deep p-6 text-white shadow-elevated">
-                <div aria-hidden className="absolute top-0 right-0 size-20 rounded-full bg-white/10 blur-2xl" />
-                <div className="flex items-center gap-2 text-brand-yellow">
-                  <span className="flex size-9 items-center justify-center rounded-2xl bg-white/12 ring-1 ring-white/15">
-                    <Gift className="size-4" />
+              <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-navy via-brand-navy to-brand-green-deep p-6 text-white shadow-elevated">
+                <div className="flex items-center gap-2 text-brand-navy">
+                  <span className="flex size-9 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15">
+                    <Gift className="size-4 text-white" />
                   </span>
-                  <span className="text-xs font-bold uppercase tracking-[0.2em]">
+                  <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/80">
                     Seasonal Offer
                   </span>
                 </div>
-                <h5 className="mt-3 font-display text-2xl font-extrabold leading-tight">
-                  Save 20% on your first cleaning.
+                <h5 className="mt-3 font-display text-2xl font-bold leading-tight">
+                  Save 20% on your first service.
                 </h5>
                 <p className="mt-2 text-sm text-white/75">
                   Book this month — recurring services discount included.
                 </p>
                 <Link
                   to="/contact"
-                  className="mt-5 inline-flex items-center text-sm font-semibold text-brand-yellow underline underline-offset-4 decoration-brand-yellow/40 hover:decoration-brand-yellow"
+                  className="mt-5 inline-flex items-center text-sm font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white"
                 >
                   Claim Offer →
                 </Link>
